@@ -50,14 +50,14 @@ public class Player {
         cooldown=ACTION_DELAY;
     }
 
-    public void update(double dt, PlayerInput input, WorldView mapView){
+    public void update(double dt, Intent input, WorldView mapView){
 
         cooldown=Math.max(0,cooldown-dt);
 
         double tileAY= World.GRAVITY;
         tileVY+=tileAY*dt;
 
-        if(input.space() && onGround)
+        if(input.jump() && onGround)
             tileVY = -JUMP_SPEED;
 
         tileVY= Math.min(tileVY, MAX_FALL_SPEED);
@@ -86,7 +86,7 @@ public class Player {
             }
         }
 
-        byte dir=(byte)((input.keyRight()?1:0)+(input.keyLeft()?-1:0));
+        int dir=input.moveX();
 
         double tileAX;
 

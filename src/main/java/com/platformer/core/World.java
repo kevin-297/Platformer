@@ -128,19 +128,19 @@ public class World implements WorldView {
         return y >= map.length || y < 0 || x >= map[0].length || x < 0 || Block.fromID(map[y][x]).solid;
     }
 
-    public void update(double dt, PlayerInput input) {
+    public void update(double dt, Intent input) {
         player.update(dt,input,this);
         handleActions(player,input);
     }
 
-    private void handleActions(Player player,PlayerInput input) {
+    private void handleActions(Player player, Intent input) {
         if(player.canAct()){
-            int tx=input.sTileX();
-            int ty=input.sTileY();
+            int tx=input.targetX();
+            int ty=input.targetY();
 
-            if(input.mouseRight()&&placeBlock(tx,ty, Block.fromID(input.selected())))
+            if(input.secondary()&&placeBlock(tx,ty, Block.fromID(input.selected())))
                 player.resetCoolDown();
-            else if(input.mouseLeft()&&breakBlock(tx,ty))
+            else if(input.primary()&&breakBlock(tx,ty))
                 player.resetCoolDown();
 
         }

@@ -5,7 +5,7 @@ import java.util.concurrent.locks.LockSupport;
 public class Game {
 
     private volatile Snapshot snapshot;
-    private volatile PlayerInput input;
+    private volatile Intent input;
 
     private volatile boolean running;
 
@@ -18,7 +18,7 @@ public class Game {
         this.world=world;
         this.thread=new Thread(this::loop);
 
-        this.input=PlayerInput.empty();
+        this.input= Intent.empty();
         this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY());
 
     }
@@ -29,7 +29,7 @@ public class Game {
     public Snapshot getSnapshot(){
         return snapshot;
     }
-    public void setInput(PlayerInput input){
+    public void setIntent(Intent input){
         this.input=input;
     }
 

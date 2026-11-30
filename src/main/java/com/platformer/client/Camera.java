@@ -11,7 +11,7 @@ public class Camera {
     public record Position(long drawX,long drawY){}
 
     private double x,y;
-    private volatile Position position;
+    private volatile Position position=new Position(0,0);
     private int viewWidth,viewHeight;
 
     public Camera(int width,int height){

@@ -12,7 +12,7 @@ public class Pane extends JPanel {
 
     private final Color BG_COLOR=Color.white;
 
-    private volatile PlayerInput input=PlayerInput.empty();
+    private volatile Intent input= Intent.empty();
     private volatile Snapshot snapshot;
 
     private final Texture texture=new Texture();
@@ -81,18 +81,17 @@ public class Pane extends JPanel {
 
         Point selected=getSelectedTile();
 
-        input=new PlayerInput(
-                keyboard.isRight(),
-                keyboard.isLeft(),
+        input=new Intent(
+                (keyboard.isRight()?1:0)+(keyboard.isLeft()?-1:0),
                 keyboard.isJump(),
                 keyboard.getSelected(),
-                mouse.isRight(),
                 mouse.isLeft(),
+                mouse.isRight(),
                 selected.x,
                 selected.y
         );
 
-        game.setInput(input);
+        game.setIntent(input);
 
         hud.update(input);
     }

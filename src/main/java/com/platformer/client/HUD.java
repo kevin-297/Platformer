@@ -3,22 +3,21 @@ package com.platformer.client;
 import com.platformer.core.*;
 
 import java.awt.*;
-import java.awt.geom.Point2D;
 
 public class HUD {
 
     private final Texture texture;
     private final WorldView view;
-    private PlayerInput input;
+    private Intent input;
 
     public HUD(WorldView view, Texture texture){
         this.view=view;
         this.texture=texture;
-        this.input=PlayerInput.empty();
+        this.input= Intent.empty();
 
     }
 
-    public void update(PlayerInput input){
+    public void update(Intent input){
         this.input=input;
     }
 
