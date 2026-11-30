@@ -28,7 +28,7 @@ public class Pane extends JPanel {
 
     public Pane(Game game){
         this.game=game;
-        this.renderer=new Renderer(camera,texture,game);
+        this.renderer=new Renderer(camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
         init();

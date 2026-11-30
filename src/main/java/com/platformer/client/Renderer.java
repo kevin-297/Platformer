@@ -11,17 +11,15 @@ public class Renderer {
     private final Color PLAYER_COLOR=Color.black;
     private final Camera camera;
     private final Texture texture;
-    private final Game game;
+    private final WorldView view;
 
-    public Renderer(Camera camera,Texture texture,Game game){
+    public Renderer(Camera camera,Texture texture,WorldView view){
         this.camera=camera;
         this.texture=texture;
-        this.game=game;
+        this.view=view;
     }
 
     public void paint(Graphics2D g, Snapshot snapshot){
-
-        var view=game.getWorldView();
 
         var TILE_HEIGHT=view.getWorldHeight();
         var TILE_WIDTH=view.getWorldWidth();
