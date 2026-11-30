@@ -22,7 +22,7 @@ public class HUD {
         this.input=input;
     }
 
-    public void paint(Graphics g){
+    public void paint(Graphics g,WorldView view,Snapshot snapshot){
         int BLOCK_SIZE=16;
         Rectangle r =g.getClipBounds();
         Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
@@ -33,11 +33,8 @@ public class HUD {
         g.setColor(Color.black);
         g.drawRect(block.x,block.y,block.width,block.height);
 
-        WorldView view=game.getWorldView();
-        Snapshot snap=game.getSnapshot();
-
-        var playerX=snap.playerX()+view.getPlayerWidth()/2D;
-        var playerY=view.getWorldHeight()-(snap.playerY()+view.getPlayerHeight());
+        var playerX=snapshot.playerX()+view.getPlayerWidth()/2D;
+        var playerY=view.getWorldHeight()-(snapshot.playerY()+view.getPlayerHeight());
         g.drawString(String.format("%.2f,%.2f", playerX, playerY), 10, 10);
 
     }

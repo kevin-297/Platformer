@@ -14,6 +14,7 @@ public class Pane extends JPanel {
     private final Color BG_COLOR=Color.white;
 
     private volatile PlayerInput input=PlayerInput.empty();
+    private volatile Snapshot snapshot;
 
     private final Texture texture=new Texture();
     private final Camera camera=new Camera(700,500);
@@ -57,6 +58,7 @@ public class Pane extends JPanel {
                 now=System.nanoTime();
                 elapsed=next-now;
                 if(elapsed<=0){
+                    this.snapshot=game.getSnapshot();
                     update();
                     repaint();
 
@@ -93,31 +95,26 @@ public class Pane extends JPanel {
 
         game.setInput(input);
 
-        double T=Renderer.TILE_SIZE;
-
-        int px=(int)Math.round(game.getSnapshot().playerX()*Renderer.TILE_SIZE);
-        int py=(int)Math.round(game.getSnapshot().playerY()*Renderer.TILE_SIZE);
-        int pw=(int)Math.round(game.getWorldView().getPlayerWidth()*Renderer.TILE_SIZE);
-        int ph=(int)Math.round(game.getWorldView().getPlayerHeight()*Renderer.TILE_SIZE);
-
-        camera.update(px+pw/2,py+ph/2,game.getWorldView().getWorldWidth()*T,game.getWorldView().getWorldHeight()*T);
+        camera.update(snapshot,game.getWorldView());
         hud.update(input);
     }
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        if(snapshot==null)return;
+
         Graphics2D g2=(Graphics2D)g.create();
 
         camera.applyCamera(g2);
 
-        renderer.paint(g2);
+        renderer.paint(g2,snapshot);
 
         outline(g2);
         
         g2.dispose();
 
-        hud.paint(g);
+        hud.paint(g,game.getWorldView(),snapshot);
 
     }
 
@@ -127,7 +124,6 @@ public class Pane extends JPanel {
         int T=Renderer.TILE_SIZE;
         Point tile=getSelectedTile();
 
-        Snapshot snapshot=game.getSnapshot();
         if(Reach.canReach(snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 

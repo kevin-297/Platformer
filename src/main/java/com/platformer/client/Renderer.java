@@ -1,9 +1,6 @@
 package com.platformer.client;
 
-import com.platformer.core.Block;
-import com.platformer.core.Game;
-import com.platformer.core.World;
-import com.platformer.core.WorldView;
+import com.platformer.core.*;
 
 import java.awt.*;
 
@@ -22,7 +19,7 @@ public class Renderer {
         this.game=game;
     }
 
-    public void paint(Graphics2D g){
+    public void paint(Graphics2D g, Snapshot snapshot){
 
         var view=game.getWorldView();
 
@@ -45,10 +42,8 @@ public class Renderer {
             }
         }
 
-        var snap=game.getSnapshot();
-
-        var x=(int)Math.round(snap.playerX()*TILE_SIZE);
-        var y=(int)Math.round(snap.playerY()*TILE_SIZE);
+        var x=(int)Math.round(snapshot.playerX()*TILE_SIZE);
+        var y=(int)Math.round(snapshot.playerY()*TILE_SIZE);
         var width=(int)Math.round(view.getPlayerWidth()*TILE_SIZE);
         var height=(int)Math.round(view.getPlayerHeight()*TILE_SIZE);
 
