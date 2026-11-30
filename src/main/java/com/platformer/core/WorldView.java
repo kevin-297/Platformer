@@ -6,7 +6,4 @@ public interface WorldView {
     int getWorldWidth();
     int getWorldHeight();
     Block getBlockAt(int x, int y);
-
-    double getPlayerWidth();
-    double getPlayerHeight();
 }

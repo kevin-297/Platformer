@@ -9,7 +9,6 @@ public class Pane extends JPanel {
 
     private final int FPS=60;
     private final long delta=1_000_000_000/FPS;
-    private final double step=1D/FPS;
 
     private final Color BG_COLOR=Color.white;
 
@@ -30,7 +29,7 @@ public class Pane extends JPanel {
     public Pane(Game game){
         this.game=game;
         this.renderer=new Renderer(camera,texture,game);
-        this.hud=new HUD(game,texture);
+        this.hud=new HUD(game.getWorldView(),texture);
 
         init();
         loop();
@@ -116,7 +115,7 @@ public class Pane extends JPanel {
         
         g2.dispose();
 
-        hud.paint(g,game.getWorldView(),snap);
+        hud.paint(g,snap);
 
     }
 

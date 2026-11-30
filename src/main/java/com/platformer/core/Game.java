@@ -47,12 +47,13 @@ public class Game {
             int steps=0;
             while(System.nanoTime()>=next && steps < MAX_STEPS){
 
+                tick++;
+
                 world.update(STEP,input);
                 snapshot=buildSnapshot(tick);
 
                 next+=NANO_STEP;
 
-                tick++;
                 steps++;
             }
 

@@ -8,11 +8,11 @@ import java.awt.geom.Point2D;
 public class HUD {
 
     private final Texture texture;
-    private final Game game;
+    private final WorldView view;
     private PlayerInput input;
 
-    public HUD(Game game, Texture texture){
-        this.game=game;
+    public HUD(WorldView view, Texture texture){
+        this.view=view;
         this.texture=texture;
         this.input=PlayerInput.empty();
 
@@ -22,7 +22,7 @@ public class HUD {
         this.input=input;
     }
 
-    public void paint(Graphics g,WorldView view,Snapshot snapshot){
+    public void paint(Graphics g,Snapshot snapshot){
         int BLOCK_SIZE=16;
         Rectangle r =g.getClipBounds();
         Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
@@ -33,8 +33,8 @@ public class HUD {
         g.setColor(Color.black);
         g.drawRect(block.x,block.y,block.width,block.height);
 
-        var playerX=snapshot.playerX()+view.getPlayerWidth()/2D;
-        var playerY=view.getWorldHeight()-(snapshot.playerY()+view.getPlayerHeight());
+        var playerX=snapshot.playerX()+Player.WIDTH/2D;
+        var playerY=view.getWorldHeight()-(snapshot.playerY()+Player.HEIGHT);
         g.drawString(String.format("%.2f,%.2f", playerX, playerY), 10, 10);
 
     }
