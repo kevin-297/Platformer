@@ -102,23 +102,25 @@ public class Pane extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        if(snapshot==null)return;
+        Snapshot snap=snapshot;
+
+        if(snap==null)return;
 
         Graphics2D g2=(Graphics2D)g.create();
 
         camera.applyCamera(g2);
 
-        renderer.paint(g2,snapshot);
+        renderer.paint(g2,snap);
 
-        outline(g2);
+        outline(g2,snap);
         
         g2.dispose();
 
-        hud.paint(g,game.getWorldView(),snapshot);
+        hud.paint(g,game.getWorldView(),snap);
 
     }
 
-    private void outline(Graphics2D g) {
+    private void outline(Graphics2D g,Snapshot snapshot) {
         g.setColor(Color.black);
 
         int T=Renderer.TILE_SIZE;

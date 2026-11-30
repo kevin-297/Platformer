@@ -27,6 +27,7 @@ public class Camera {
 
         double playerX=px+pw/2;
         double playerY=py+ph/2;
+
         double width=view.getWorldWidth()*T;
         double height=view.getWorldHeight()*T;
 
