@@ -9,6 +9,4 @@ public interface WorldView {
 
     double getPlayerWidth();
     double getPlayerHeight();
-    double getPlayerX();
-    double getPlayerY();
 }

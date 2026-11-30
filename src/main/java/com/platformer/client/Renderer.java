@@ -1,6 +1,7 @@
 package com.platformer.client;
 
 import com.platformer.core.Block;
+import com.platformer.core.Game;
 import com.platformer.core.World;
 import com.platformer.core.WorldView;
 
@@ -13,15 +14,17 @@ public class Renderer {
     private final Color PLAYER_COLOR=Color.black;
     private final Camera camera;
     private final Texture texture;
-    private final WorldView view;
+    private final Game game;
 
-    public Renderer(Camera camera,Texture texture,WorldView view){
+    public Renderer(Camera camera,Texture texture,Game game){
         this.camera=camera;
         this.texture=texture;
-        this.view=view;
+        this.game=game;
     }
 
     public void paint(Graphics2D g){
+
+        var view=game.getWorldView();
 
         var TILE_HEIGHT=view.getWorldHeight();
         var TILE_WIDTH=view.getWorldWidth();
@@ -42,8 +45,10 @@ public class Renderer {
             }
         }
 
-        var x=(int)Math.round(view.getPlayerX()*TILE_SIZE);
-        var y=(int)Math.round(view.getPlayerY()*TILE_SIZE);
+        var snap=game.getSnapshot();
+
+        var x=(int)Math.round(snap.playerX()*TILE_SIZE);
+        var y=(int)Math.round(snap.playerY()*TILE_SIZE);
         var width=(int)Math.round(view.getPlayerWidth()*TILE_SIZE);
         var height=(int)Math.round(view.getPlayerHeight()*TILE_SIZE);
 

@@ -11,7 +11,6 @@ import java.util.List;
 public class World implements WorldView {
 
     public static final int GRAVITY=47;
-    public static final int REACH=5;
 
     private final byte[][] map;
     private final int TILE_WIDTH;
@@ -54,41 +53,32 @@ public class World implements WorldView {
     public Block getBlockAt(int x,int y){
         return Block.fromID(map[y][x]);
     }
+    public double getPlayerX() {
+        return player.getX();
+    }
+    public double getPlayerY(){
+        return player.getY();
+    }
     public double getPlayerWidth(){
         return player.getWidth();
     }
     public double getPlayerHeight(){
         return player.getHeight();
     }
-    public double getPlayerX(){
-        return player.getX();
-    }
-    public double getPlayerY(){
-        return player.getY();
-    }
 
-    public Player getPlayer(){
-        return player;
-    }
-
-    public boolean canReach(int tx,int ty){
-        double dx=(tx+0.5)-(player.getX()+player.getWidth() /2);
-        double dy=(ty+0.5)-(player.getY()+player.getHeight()/2);
-        return dx*dx+dy*dy<=REACH*REACH;
-    }
     private boolean inBounds(int tx,int ty){
         return tx>=0 && tx<TILE_WIDTH && ty>=0 && ty<TILE_HEIGHT;
     }
 
     public boolean breakBlock(int tx,int ty){
-        if(!inBounds(tx,ty) || !canReach(tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(player.getX(),player.getY(),tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
         return true;
     }
     public boolean placeBlock(int tx,int ty,Block block){
-        if(!inBounds(tx,ty) || !canReach(tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(player.getX(),player.getY(),tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(player.overlapsTile(tx,ty))return false;
         map[ty][tx]=(byte)block.ordinal();

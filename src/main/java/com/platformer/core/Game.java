@@ -1,0 +1,75 @@
+package com.platformer.core;
+
+import java.util.concurrent.locks.LockSupport;
+
+public class Game {
+
+    private volatile Snapshot snapshot;
+    private volatile PlayerInput input;
+
+    private volatile boolean running;
+
+    private long tick;
+
+    private final Thread thread;
+    private final World world;
+
+    public Game(World world){
+        this.world=world;
+        this.thread=new Thread(this::loop);
+
+        this.snapshot=new Snapshot(0,world.getPlayerY(),world.getPlayerY());
+
+    }
+
+    public WorldView getWorldView(){
+        return world;
+    }
+    public Snapshot getSnapshot(){
+        return snapshot;
+    }
+    public void setInput(PlayerInput input){
+        this.input=input;
+    }
+
+    private Snapshot buildSnapshot(long tick){
+        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY());
+    }
+
+    private void loop(){
+        final long NANO_STEP=1_000_000_000L/60L;
+        final double STEP=1/60D;
+        final int MAX_STEPS=5;
+
+        long next=System.nanoTime();
+        while(running){
+            int steps=0;
+            while(System.nanoTime()>=next && steps < MAX_STEPS){
+
+                world.update(STEP,input);
+                snapshot=buildSnapshot(tick);
+
+                next+=NANO_STEP;
+
+                tick++;
+                steps++;
+            }
+
+            long now=System.nanoTime();
+            if(now>=next)
+                next=now+NANO_STEP;
+
+            long dt=next-now;
+            if(dt>0)
+                LockSupport.parkNanos(dt);
+
+        }
+    }
+    public void stop(){
+        running=false;
+    }
+    public void start(){
+        thread.start();
+    }
+
+}

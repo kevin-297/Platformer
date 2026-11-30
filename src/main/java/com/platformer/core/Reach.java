@@ -1,0 +1,13 @@
+package com.platformer.core;
+
+public class Reach {
+
+    public static final int DISTANCE=5;
+
+    public static boolean canReach(double playerX,double playerY,int tx,int ty){
+        double dx=(tx+0.5)-(playerX+Player.WIDTH /2);
+        double dy=(ty+0.5)-(playerY+Player.HEIGHT/2);
+        return dx*dx+dy*dy<=DISTANCE*DISTANCE;
+    }
+
+}

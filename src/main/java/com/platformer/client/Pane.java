@@ -1,8 +1,6 @@
 package com.platformer.client;
 
-import com.platformer.core.Player;
-import com.platformer.core.PlayerInput;
-import com.platformer.core.World;
+import com.platformer.core.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,16 +22,21 @@ public class Pane extends JPanel {
     );
 
     private final Texture texture=new Texture();
-    private final World world=World.fromSeed(123,700,500);
     private final Camera camera=new Camera(700,500);
-    private final Renderer renderer=new Renderer(camera,texture,world);
-    private final HUD hud=new HUD(world,texture);
+
+    private final Game game;
+    private final Renderer renderer;
+    private final HUD hud;
 
     public static final KeyInput keyboard =new KeyInput();
     public static final MouseInput mouse=new MouseInput();
     public static final FocusInput focus=new FocusInput(keyboard);
 
-    public Pane(){
+    public Pane(Game game){
+        this.game=game;
+        this.renderer=new Renderer(camera,texture,game);
+        this.hud=new HUD(game,texture);
+
         init();
         loop();
     }
@@ -94,17 +97,16 @@ public class Pane extends JPanel {
                 selected.y
         );
 
-        world.update(step,input);
+        game.setInput(input);
 
         double T=Renderer.TILE_SIZE;
-        Player player=world.getPlayer();
 
-        int px=(int)Math.round(player.getX()*Renderer.TILE_SIZE);
-        int py=(int)Math.round(player.getY()*Renderer.TILE_SIZE);
-        int pw=(int)Math.round(player.getWidth()*Renderer.TILE_SIZE);
-        int ph=(int)Math.round(player.getHeight()*Renderer.TILE_SIZE);
+        int px=(int)Math.round(game.getSnapshot().playerX()*Renderer.TILE_SIZE);
+        int py=(int)Math.round(game.getSnapshot().playerY()*Renderer.TILE_SIZE);
+        int pw=(int)Math.round(game.getWorldView().getPlayerWidth()*Renderer.TILE_SIZE);
+        int ph=(int)Math.round(game.getWorldView().getPlayerHeight()*Renderer.TILE_SIZE);
 
-        camera.update(px+pw/2,py+ph/2,world.getWorldWidth()*T,world.getWorldHeight()*T);
+        camera.update(px+pw/2,py+ph/2,game.getWorldView().getWorldWidth()*T,game.getWorldView().getWorldHeight()*T);
         hud.update(input);
     }
     @Override
@@ -131,7 +133,8 @@ public class Pane extends JPanel {
         int T=Renderer.TILE_SIZE;
         Point tile=getSelectedTile();
 
-        if(world.canReach(tile.x,tile.y))
+        Snapshot snapshot=game.getSnapshot();
+        if(Reach.canReach(snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 
     }
