@@ -8,8 +8,10 @@ import java.awt.*;
 
 public class Camera {
 
+    public record Position(long drawX,long drawY){}
+
     private double x,y;
-    private volatile long drawX,drawY;
+    private volatile Position position;
     private int viewWidth,viewHeight;
 
     public Camera(int width,int height){
@@ -43,8 +45,7 @@ public class Camera {
     }
 
     private void publish(){
-        drawX=Math.round(x);
-        drawY=Math.round(y);
+        position=new Position(Math.round(x),Math.round(y));
     }
 
     public Dimension getView(){
@@ -52,10 +53,10 @@ public class Camera {
     }
 
     public Rectangle getCamera(){
-        return new Rectangle((int)drawX,(int)drawY,viewWidth,viewHeight);
+        return new Rectangle((int)position.drawX(),(int)position.drawY(),viewWidth,viewHeight);
     }
 
     public void applyCamera(Graphics2D g){
-        g.translate(-drawX,-drawY);
+        g.translate(-position.drawX(),-position.drawY());
     }
 }

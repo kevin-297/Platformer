@@ -94,7 +94,6 @@ public class Pane extends JPanel {
 
         game.setInput(input);
 
-        camera.update(snapshot,game.getWorldView());
         hud.update(input);
     }
     @Override
@@ -107,6 +106,7 @@ public class Pane extends JPanel {
 
         Graphics2D g2=(Graphics2D)g.create();
 
+        camera.update(snap,game.getWorldView());
         camera.applyCamera(g2);
 
         renderer.paint(g2,snap);
