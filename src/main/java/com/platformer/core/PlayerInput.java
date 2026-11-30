@@ -7,4 +7,15 @@ public record PlayerInput   (
                             boolean mouseRight, boolean mouseLeft,
                             int sTileX,int sTileY
                             ) {
+
+    public static PlayerInput empty(){
+        return new PlayerInput(
+          false,false,
+          false,
+          1,
+          false,false,
+          0,0
+        );
+    }
+
 }

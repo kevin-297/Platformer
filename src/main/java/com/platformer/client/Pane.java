@@ -13,13 +13,7 @@ public class Pane extends JPanel {
 
     private final Color BG_COLOR=Color.white;
 
-    private volatile PlayerInput input=new PlayerInput(
-            false,false,
-            false,
-            1,
-            false,false,
-            0,0
-    );
+    private volatile PlayerInput input=PlayerInput.empty();
 
     private final Texture texture=new Texture();
     private final Camera camera=new Camera(700,500);

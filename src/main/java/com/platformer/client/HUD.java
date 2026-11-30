@@ -14,13 +14,8 @@ public class HUD {
     public HUD(Game game, Texture texture){
         this.game=game;
         this.texture=texture;
-        this.input=new PlayerInput(
-                false,false,
-                false,
-                1,
-                false,false,
-                0,0
-        );
+        this.input=PlayerInput.empty();
+
     }
 
     public void update(PlayerInput input){

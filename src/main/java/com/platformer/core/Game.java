@@ -18,7 +18,8 @@ public class Game {
         this.world=world;
         this.thread=new Thread(this::loop);
 
-        this.snapshot=new Snapshot(0,world.getPlayerY(),world.getPlayerY());
+        this.input=PlayerInput.empty();
+        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY());
 
     }
 
@@ -69,6 +70,7 @@ public class Game {
         running=false;
     }
     public void start(){
+        running=true;
         thread.start();
     }
 
