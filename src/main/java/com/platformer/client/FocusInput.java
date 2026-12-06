@@ -12,6 +12,6 @@ public class FocusInput extends FocusAdapter {
     }
 
     @Override public void focusLost(FocusEvent e) {
-        input.clearKeys();
+        input.reset();
     }
 }

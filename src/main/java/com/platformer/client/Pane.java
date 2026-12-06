@@ -4,11 +4,14 @@ import com.platformer.core.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 public class Pane extends JPanel {
 
     private final int FPS=60;
     private final long delta=1_000_000_000/FPS;
+
+    private int inventory=1;
 
     private final Color BG_COLOR=Color.white;
 
@@ -25,6 +28,9 @@ public class Pane extends JPanel {
     public static final KeyInput keyboard =new KeyInput();
     public static final MouseInput mouse=new MouseInput();
     public static final FocusInput focus=new FocusInput(keyboard);
+
+    public static final Bindings bindings=new Bindings();
+    public static final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
     public Pane(Game game){
         this.game=game;
@@ -45,6 +51,7 @@ public class Pane extends JPanel {
         addFocusListener(focus);
         addKeyListener(keyboard);
         addMouseListener(mouse);
+        addMouseWheelListener(mouse);
         addMouseMotionListener(mouse);
 
     }
@@ -81,12 +88,19 @@ public class Pane extends JPanel {
 
         Point selected=getSelectedTile();
 
+        InputFrame frame=mapper.map();
+
+        for (Action act : frame.events()) {
+            if (act.name().startsWith("SLOT") && act.arg + 1 <= 3) inventory = act.arg + 1;
+            else if(act == Action.NEXT_SLOT || act == Action.PREV_SLOT)inventory = Math.floorMod(inventory - 1 + act.arg, 3) + 1;
+        }
+
         input=new Intent(
-                (keyboard.isRight()?1:0)+(keyboard.isLeft()?-1:0),
-                keyboard.isJump(),
-                keyboard.getSelected(),
-                mouse.isLeft(),
-                mouse.isRight(),
+                (frame.isHeld(Action.RIGHT) ? 1f : 0f) - (frame.isHeld(Action.LEFT) ? 1f : 0f),
+                frame.isHeld(Action.UP),
+                inventory,
+                frame.isHeld(Action.PRIMARY),
+                frame.isHeld(Action.SECONDARY),
                 selected.x,
                 selected.y
         );

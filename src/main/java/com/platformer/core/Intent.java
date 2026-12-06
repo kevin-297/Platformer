@@ -1,7 +1,7 @@
 package com.platformer.core;
 
 public record Intent   (
-                        int moveX,
+                        float moveX,
                         boolean jump,
                         int selected,
                         boolean primary,

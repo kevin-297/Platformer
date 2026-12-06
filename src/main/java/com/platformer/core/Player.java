@@ -86,7 +86,7 @@ public class Player {
             }
         }
 
-        int dir=input.moveX();
+        int dir=(int)Math.signum(input.moveX());
 
         double tileAX;
 
