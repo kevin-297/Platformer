@@ -35,9 +35,12 @@ public class MouseInput extends MouseAdapter implements InputDevice  {
     }
 
     @Override public void mouseWheelMoved(MouseWheelEvent e) {
-        int code=(e.getWheelRotation()<0)?MOUSE_UP:MOUSE_DOWN;
+        int n = e.getWheelRotation();
+        if (n == 0) return;
+        int code = n < 0 ? MOUSE_UP : MOUSE_DOWN;
 
-        pressed.add(Control.mouse(code));
+        for (int i = 0; i < Math.abs(n); i++)
+            pressed.add(Control.mouse(code));
     }
 
     @Override
