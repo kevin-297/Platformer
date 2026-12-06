@@ -11,12 +11,12 @@ import java.awt.*;
 
 public class ClientMessageFactory {
 
-    private final SelectionHandler selection;
+    private final TileSelector selection;
 
     private final int TEMP_SLOTS=3;
     private int inventory=1;
 
-    public ClientMessageFactory(SelectionHandler selection){
+    public ClientMessageFactory(TileSelector selection){
         this.selection=selection;
     }
 

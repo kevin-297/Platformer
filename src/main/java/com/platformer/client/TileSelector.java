@@ -2,12 +2,12 @@ package com.platformer.client;
 
 import java.awt.*;
 
-public class SelectionHandler {
+public class TileSelector {
 
     private final MouseInput mouse;
     private final Camera camera;
 
-    public SelectionHandler(MouseInput mouse, Camera cam){
+    public TileSelector(MouseInput mouse, Camera cam){
         this.mouse=mouse;
         this.camera=cam;
     }

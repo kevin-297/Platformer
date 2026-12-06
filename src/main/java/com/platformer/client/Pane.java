@@ -22,15 +22,15 @@ public class Pane extends JPanel {
     private final Renderer renderer;
     private final HUD hud;
 
-    public final KeyInput keyboard =new KeyInput();
-    public final MouseInput mouse=new MouseInput();
-    public final FocusInput focus=new FocusInput(List.of(mouse,keyboard));
+    private final KeyInput keyboard =new KeyInput();
+    private final MouseInput mouse=new MouseInput();
+    private final FocusInput focus=new FocusInput(List.of(mouse,keyboard));
 
-    public final SelectionHandler selection=new SelectionHandler(mouse,camera);
-    public final ClientMessageFactory messageFactory=new ClientMessageFactory(selection);
+    private final TileSelector selection=new TileSelector(mouse,camera);
+    private final ClientMessageFactory messageFactory=new ClientMessageFactory(selection);
 
-    public final Bindings bindings=new Bindings();
-    public final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
+    private final Bindings bindings=new Bindings();
+    private final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
     public Pane(Game game){
         this.game=game;
