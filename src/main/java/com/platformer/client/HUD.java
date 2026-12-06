@@ -8,17 +8,11 @@ public class HUD {
 
     private final Texture texture;
     private final WorldView view;
-    private Intent input;
 
     public HUD(WorldView view, Texture texture){
         this.view=view;
         this.texture=texture;
-        this.input= Intent.empty();
 
-    }
-
-    public void update(Intent input){
-        this.input=input;
     }
 
     public void paint(Graphics g,Snapshot snapshot){
@@ -26,7 +20,7 @@ public class HUD {
         Rectangle r =g.getClipBounds();
         Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
 
-        g.setColor(texture.getBlockColor(Block.fromID(input.selected())));
+        g.setColor(texture.getBlockColor(Block.fromID(snapshot.slot()+1)));
         g.fillRect(block.x,block.y,block.width,block.height);
 
         g.setColor(Color.black);

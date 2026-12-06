@@ -5,7 +5,6 @@ import java.util.concurrent.locks.LockSupport;
 public class Game {
 
     private volatile Snapshot snapshot;
-    private volatile Intent input;
 
     private volatile boolean running;
 
@@ -13,14 +12,14 @@ public class Game {
 
     private final Thread thread;
     private final World world;
+    private final ClientController controller;
 
-    public Game(World world){
+    public Game(World world,ClientController controller){
         this.world=world;
         this.thread=new Thread(this::loop);
 
-        this.input= Intent.empty();
-        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY());
-
+        this.controller=controller;
+        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY(),world.getSelectedSlot());
     }
 
     public WorldView getWorldView(){
@@ -29,12 +28,9 @@ public class Game {
     public Snapshot getSnapshot(){
         return snapshot;
     }
-    public void setIntent(Intent input){
-        this.input=input;
-    }
 
     private Snapshot buildSnapshot(long tick){
-        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY());
+        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY(),world.getSelectedSlot());
     }
 
     private void loop(){
@@ -49,7 +45,7 @@ public class Game {
 
                 tick++;
 
-                world.update(STEP,input);
+                world.update(STEP,controller.poll(),controller.drainCommands());
                 snapshot=buildSnapshot(tick);
 
                 next+=NANO_STEP;

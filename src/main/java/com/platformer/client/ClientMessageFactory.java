@@ -13,9 +13,6 @@ public class ClientMessageFactory {
 
     private final TileSelector selection;
 
-    private final int TEMP_SLOTS=3;
-    private int inventory=1;
-
     public ClientMessageFactory(TileSelector selection){
         this.selection=selection;
     }
@@ -32,20 +29,12 @@ public class ClientMessageFactory {
             }
         }
 
-        for (Command c : commands) {
-            switch (c) {
-                case Command.SelectSlot s -> inventory = s.slot() + 1;
-                case Command.CycleSlot s  -> inventory = Math.floorMod(inventory - 1 + s.delta(), TEMP_SLOTS) + 1;
-            }
-        }
-
         Point selected=selection.getSelectedTile();
         float moveX=(frame.isHeld(Action.RIGHT) ? 1f : 0f) - (frame.isHeld(Action.LEFT) ? 1f : 0f);
 
         Intent intent=new Intent(
                 moveX,
                 frame.isHeld(Action.UP),
-                inventory,
                 frame.isHeld(Action.PRIMARY),
                 frame.isHeld(Action.SECONDARY),
                 selected.x,

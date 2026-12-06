@@ -19,6 +19,7 @@ public class Pane extends JPanel {
     private final Camera camera=new Camera(700,500);
 
     private final Game game;
+    private final ClientController controller;
     private final Renderer renderer;
     private final HUD hud;
 
@@ -32,8 +33,10 @@ public class Pane extends JPanel {
     private final Bindings bindings=new Bindings();
     private final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
-    public Pane(Game game){
+    public Pane(Game game,ClientController controller){
         this.game=game;
+        this.controller=controller;
+        
         this.renderer=new Renderer(camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
@@ -85,15 +88,7 @@ public class Pane extends JPanel {
     }
 
     private void update(){
-
-        InputFrame frame=mapper.map();
-        ClientMessage message=messageFactory.create(frame);
-
-        Intent intent=message.intent();
-
-        game.setIntent(intent);
-
-        hud.update(intent);
+        controller.submit(messageFactory.create(mapper.map()));
     }
     @Override
     protected void paintComponent(Graphics g) {

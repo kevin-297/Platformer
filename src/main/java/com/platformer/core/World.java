@@ -32,7 +32,6 @@ public class World implements WorldView {
             if(Block.fromID(map[ty][x]).solid)return ty-Player.HEIGHT;
         return 0;
     }
-
     private double spawnX() {
         return TILE_WIDTH/2D;
     }
@@ -58,6 +57,12 @@ public class World implements WorldView {
     }
     public double getPlayerY(){
         return player.getY();
+    }
+    public int getSelectedSlot(){
+        return player.getSelectedSlot();
+    }
+    public Block getSelectedBlock(){
+        return player.getSelectedBlock();
     }
     public double getPlayerWidth(){
         return player.getWidth();
@@ -128,7 +133,13 @@ public class World implements WorldView {
         return y >= map.length || y < 0 || x >= map[0].length || x < 0 || Block.fromID(map[y][x]).solid;
     }
 
-    public void update(double dt, Intent input) {
+    public void update(double dt, Intent input,List<Command> commands) {
+        for(Command command:commands){
+            switch (command){
+                case Command.SelectSlot s-> player.selectSlot(s.slot());
+                case Command.CycleSlot  s-> player.cycleSlot(s.delta());
+            }
+        }
         player.update(dt,input,this);
         handleActions(player,input);
     }
@@ -138,7 +149,7 @@ public class World implements WorldView {
             int tx=input.targetX();
             int ty=input.targetY();
 
-            if(input.secondary()&&placeBlock(tx,ty, Block.fromID(input.selected())))
+            if(input.secondary()&&placeBlock(tx,ty, player.getSelectedBlock()))
                 player.resetCoolDown();
             else if(input.primary()&&breakBlock(tx,ty))
                 player.resetCoolDown();
