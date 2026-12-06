@@ -11,11 +11,8 @@ public class Pane extends JPanel {
     private final int FPS=60;
     private final long delta=1_000_000_000/FPS;
 
-    private int inventory=1;
-
     private final Color BG_COLOR=Color.white;
 
-    private volatile Intent input= Intent.empty();
     private volatile Snapshot snapshot;
 
     private final Texture texture=new Texture();
@@ -28,6 +25,9 @@ public class Pane extends JPanel {
     public final KeyInput keyboard =new KeyInput();
     public final MouseInput mouse=new MouseInput();
     public final FocusInput focus=new FocusInput(List.of(mouse,keyboard));
+
+    public final SelectionHandler selection=new SelectionHandler(mouse,camera);
+    public final ClientMessageFactory messageFactory=new ClientMessageFactory(selection);
 
     public final Bindings bindings=new Bindings();
     public final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
@@ -86,30 +86,14 @@ public class Pane extends JPanel {
 
     private void update(){
 
-        Point selected=getSelectedTile();
-
         InputFrame frame=mapper.map();
+        ClientMessage message=messageFactory.create(frame);
 
-        final int MAX_SLOTS=3;
+        Intent intent=message.intent();
 
-        for (Action act : frame.events()) {
-            if (act.name().startsWith("SLOT") && act.arg + 1 <= MAX_SLOTS) inventory = act.arg + 1;
-            else if(act == Action.NEXT_SLOT || act == Action.PREV_SLOT)inventory = Math.floorMod(inventory - 1 + act.arg, MAX_SLOTS) + 1;
-        }
+        game.setIntent(intent);
 
-        input=new Intent(
-                (frame.isHeld(Action.RIGHT) ? 1f : 0f) - (frame.isHeld(Action.LEFT) ? 1f : 0f),
-                frame.isHeld(Action.UP),
-                inventory,
-                frame.isHeld(Action.PRIMARY),
-                frame.isHeld(Action.SECONDARY),
-                selected.x,
-                selected.y
-        );
-
-        game.setIntent(input);
-
-        hud.update(input);
+        hud.update(intent);
     }
     @Override
     protected void paintComponent(Graphics g) {
@@ -138,18 +122,11 @@ public class Pane extends JPanel {
         g.setColor(Color.black);
 
         int T=Renderer.TILE_SIZE;
-        Point tile=getSelectedTile();
+        Point tile=selection.getSelectedTile();
 
         if(Reach.canReach(snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 
-    }
-    private Point getSelectedTile(){
-        Rectangle cam=camera.getCamera();
-        int tx=Math.floorDiv(mouse.getX()+cam.x,Renderer.TILE_SIZE);
-        int ty=Math.floorDiv(mouse.getY()+cam.y,Renderer.TILE_SIZE);
-
-        return new Point(tx,ty);
     }
 
 }
