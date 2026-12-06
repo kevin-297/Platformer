@@ -1,10 +1,13 @@
 package com.platformer.client;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.util.*;
+import java.util.Map;
+import java.util.EnumMap;
+
+import java.util.Set;
+import java.util.EnumSet;
+
+import java.util.List;
+import java.util.ArrayList;
 
 public class InputMapper {
 
@@ -24,20 +27,20 @@ public class InputMapper {
 
         for (var e : bindings.getAll().entrySet()) {
             Control c = e.getKey();
-            Binding b = e.getValue();
+            Action b = e.getValue();
             InputDevice d = byDevice.get(c.device());
             if (d == null) continue;
-            float v = d.value(c);
-            switch (b.action().type) {
-                case HELD  -> { if (v > 0.5f) held.add(b.action()); }
-                case EVENT -> { }
+            if(b.type== Action.Type.HELD) {
+                float v = d.value(c);
+                if (v > 0.5f)
+                    held.add(b);
             }
         }
 
         for (InputDevice d : devices) {
             for (Control c : d.drainPresses()) {
-                Binding b = bindings.get(c);
-                if (b != null && b.action().type == Action.Type.EVENT) events.add(b.action());
+                Action b = bindings.get(c);
+                if (b != null && b.type == Action.Type.EVENT) events.add(b);
             }
         }
         return new InputFrame(Set.copyOf(held), List.copyOf(events));

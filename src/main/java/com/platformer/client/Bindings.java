@@ -10,51 +10,51 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class Bindings {
 
-    private final Map<Control,Binding> map=new ConcurrentHashMap<>();
+    private final Map<Control,Action> map=new ConcurrentHashMap<>();
 
     public Bindings(){
         initDefaultBindings();
     }
-    public void initDefaultBindings() {
-        bind(new Control(Device.MOUSE,MouseEvent.BUTTON1),new Binding(Action.PRIMARY));
-        bind(new Control(Device.MOUSE,MouseEvent.BUTTON3),new Binding(Action.SECONDARY));
+    private void initDefaultBindings() {
+        bind(new Control(Device.MOUSE,MouseEvent.BUTTON1),Action.PRIMARY);
+        bind(new Control(Device.MOUSE,MouseEvent.BUTTON3),Action.SECONDARY);
 
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_D),new Binding(Action.RIGHT));
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_RIGHT),new Binding(Action.RIGHT));
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_D),Action.RIGHT);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_RIGHT),Action.RIGHT);
 
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_A),new Binding(Action.LEFT));
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_LEFT),new Binding(Action.LEFT));
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_A),Action.LEFT);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_LEFT),Action.LEFT);
 
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_SPACE),new Binding(Action.UP));
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_SPACE),Action.UP);
 
-        bind(new Control(Device.MOUSE,MouseInput.MOUSE_UP),new Binding(Action.NEXT_SLOT));
-        bind(new Control(Device.MOUSE,MouseInput.MOUSE_DOWN),new Binding(Action.PREV_SLOT));
+        bind(new Control(Device.MOUSE,Control.MOUSE_UP),Action.NEXT_SLOT);
+        bind(new Control(Device.MOUSE,Control.MOUSE_DOWN),Action.PREV_SLOT);
 
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_1),new Binding(Action.SLOT1));
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_2),new Binding(Action.SLOT2));
-        bind(new Control(Device.KEYBOARD,KeyEvent.VK_3),new Binding(Action.SLOT3));
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_1),Action.SLOT1);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_2),Action.SLOT2);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_3),Action.SLOT3);
     }
 
-    public Binding get(Control control){
+    public Action get(Control control){
         return map.get(control);
     }
-    public Map<Control,Binding> getAll(){
+    public Map<Control,Action> getAll(){
         return Collections.unmodifiableMap(map);
     }
     public List<Control> ofAction(Action act){
         List<Control> out=new ArrayList<>();
         for(var e:map.entrySet()){
-            if(e.getValue().action().equals(act)){
+            if(e.getValue().equals(act)){
                 out.add(e.getKey());
             }
         }
         return out;
     }
 
-    public Binding bind(Control c,Binding b){
-        return map.put(c, b);
+    public Action bind(Control c,Action a){
+        return map.put(c, a);
     }
-    public Binding unbind(Control c){
+    public Action unbind(Control c){
         return map.remove(c);
     }
 

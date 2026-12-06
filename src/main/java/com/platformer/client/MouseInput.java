@@ -11,8 +11,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class MouseInput extends MouseAdapter implements InputDevice  {
 
-    public static final int MOUSE_UP=100,MOUSE_DOWN=101;
-
     private final Set<Integer> down= ConcurrentHashMap.newKeySet();
     private final Queue<Control> pressed=new ConcurrentLinkedQueue<>();
 
@@ -37,7 +35,7 @@ public class MouseInput extends MouseAdapter implements InputDevice  {
     @Override public void mouseWheelMoved(MouseWheelEvent e) {
         int n = e.getWheelRotation();
         if (n == 0) return;
-        int code = n < 0 ? MOUSE_UP : MOUSE_DOWN;
+        int code = n < 0 ? Control.MOUSE_UP : Control.MOUSE_DOWN;
 
         for (int i = 0; i < Math.abs(n); i++)
             pressed.add(Control.mouse(code));

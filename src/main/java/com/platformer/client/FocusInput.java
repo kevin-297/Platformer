@@ -2,16 +2,18 @@ package com.platformer.client;
 
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.util.List;
 
 public class FocusInput extends FocusAdapter {
 
-    private final KeyInput input;
+    private final List<InputDevice> devices;
 
-    public FocusInput(KeyInput input){
-        this.input=input;
+    public FocusInput(List<InputDevice> devices){
+        this.devices=devices;
     }
 
     @Override public void focusLost(FocusEvent e) {
-        input.reset();
+        for(InputDevice device:devices)
+            device.reset();
     }
 }

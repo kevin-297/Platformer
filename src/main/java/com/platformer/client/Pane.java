@@ -25,12 +25,12 @@ public class Pane extends JPanel {
     private final Renderer renderer;
     private final HUD hud;
 
-    public static final KeyInput keyboard =new KeyInput();
-    public static final MouseInput mouse=new MouseInput();
-    public static final FocusInput focus=new FocusInput(keyboard);
+    public final KeyInput keyboard =new KeyInput();
+    public final MouseInput mouse=new MouseInput();
+    public final FocusInput focus=new FocusInput(List.of(mouse,keyboard));
 
-    public static final Bindings bindings=new Bindings();
-    public static final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
+    public final Bindings bindings=new Bindings();
+    public final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
     public Pane(Game game){
         this.game=game;
@@ -90,9 +90,11 @@ public class Pane extends JPanel {
 
         InputFrame frame=mapper.map();
 
+        final int MAX_SLOTS=3;
+
         for (Action act : frame.events()) {
-            if (act.name().startsWith("SLOT") && act.arg + 1 <= 3) inventory = act.arg + 1;
-            else if(act == Action.NEXT_SLOT || act == Action.PREV_SLOT)inventory = Math.floorMod(inventory - 1 + act.arg, 3) + 1;
+            if (act.name().startsWith("SLOT") && act.arg + 1 <= MAX_SLOTS) inventory = act.arg + 1;
+            else if(act == Action.NEXT_SLOT || act == Action.PREV_SLOT)inventory = Math.floorMod(inventory - 1 + act.arg, MAX_SLOTS) + 1;
         }
 
         input=new Intent(
