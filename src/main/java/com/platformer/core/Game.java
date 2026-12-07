@@ -3,7 +3,7 @@ package com.platformer.core;
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.World;
-import com.platformer.core.world.terrain.WorldView;
+import com.platformer.core.world.WorldView;
 
 import java.util.concurrent.locks.LockSupport;
 

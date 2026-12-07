@@ -2,7 +2,7 @@ package com.platformer.client.rendering;
 
 import com.platformer.core.Player;
 import com.platformer.core.connection.Snapshot;
-import com.platformer.core.world.terrain.WorldView;
+import com.platformer.core.world.WorldView;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;

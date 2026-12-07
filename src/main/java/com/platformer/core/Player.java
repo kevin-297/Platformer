@@ -3,7 +3,7 @@ package com.platformer.core;
 import com.platformer.core.connection.Intent;
 import com.platformer.core.world.World;
 import com.platformer.core.world.Block;
-import com.platformer.core.world.terrain.WorldView;
+import com.platformer.core.world.WorldView;
 
 public class Player {
 

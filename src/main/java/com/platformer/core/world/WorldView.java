@@ -1,6 +1,4 @@
-package com.platformer.core.world.terrain;
-
-import com.platformer.core.world.Block;
+package com.platformer.core.world;
 
 public interface WorldView {
     boolean isSolid(int x,int y);

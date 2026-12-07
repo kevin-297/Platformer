@@ -4,7 +4,6 @@ import com.platformer.core.Player;
 import com.platformer.core.connection.Command;
 import com.platformer.core.connection.Intent;
 import com.platformer.core.world.terrain.TerrainGen;
-import com.platformer.core.world.terrain.WorldView;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
