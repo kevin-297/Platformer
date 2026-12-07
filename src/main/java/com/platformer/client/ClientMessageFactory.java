@@ -32,11 +32,13 @@ public class ClientMessageFactory {
         }
 
         Point selected=selection.getSelectedTile();
+
         float moveX=(frame.isHeld(Action.RIGHT) ? 1f : 0f) - (frame.isHeld(Action.LEFT) ? 1f : 0f);
+        float moveY=(frame.isHeld(Action.DOWN) ? 1f : 0f) - (frame.isHeld(Action.UP) ? 1f : 0f);
 
         Intent intent=new Intent(
                 moveX,
-                frame.isHeld(Action.UP),
+                moveY,
                 frame.isHeld(Action.PRIMARY),
                 frame.isHeld(Action.SECONDARY),
                 selected.x,

@@ -86,7 +86,7 @@ public class Player {
         double tileAY = World.GRAVITY;
         tileVY += tileAY * dt;
 
-        if (input.jump() && onGround)
+        if (input.moveY()<0 && onGround)
             tileVY = -JUMP_SPEED;
 
         tileVY = Math.min(tileVY, MAX_FALL_SPEED);

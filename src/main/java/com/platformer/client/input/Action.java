@@ -2,7 +2,7 @@ package com.platformer.client.input;
 
 public enum Action {
     PRIMARY(Type.HELD,Scope.GLOBAL),SECONDARY(Type.HELD,Scope.GLOBAL),
-    UP(Type.HELD,Scope.GLOBAL),
+    UP(Type.HELD,Scope.GLOBAL),DOWN(Type.HELD,Scope.GLOBAL),
     RIGHT(Type.HELD,Scope.GLOBAL),
     LEFT(Type.HELD,Scope.GLOBAL),
     NEXT_SLOT(Type.EVENT,Scope.GLOBAL,+1),PREV_SLOT(Type.EVENT,Scope.GLOBAL,-1),
