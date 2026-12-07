@@ -27,6 +27,11 @@ public class Bindings {
         bind(new Control(Device.KEYBOARD,KeyEvent.VK_LEFT),Action.LEFT);
 
         bind(new Control(Device.KEYBOARD,KeyEvent.VK_SPACE),Action.UP);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_W),Action.UP);
+
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_SHIFT),Action.DOWN);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_S),Action.DOWN);
+
 
         bind(new Control(Device.MOUSE,Control.MOUSE_UP),Action.NEXT_SLOT);
         bind(new Control(Device.MOUSE,Control.MOUSE_DOWN),Action.PREV_SLOT);
