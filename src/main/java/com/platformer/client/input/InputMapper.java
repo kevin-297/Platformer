@@ -1,4 +1,4 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 import java.util.Map;
 import java.util.EnumMap;

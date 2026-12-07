@@ -1,4 +1,4 @@
-package com.platformer.core;
+package com.platformer.core.world;
 
 public enum Block{
     AIR(false),

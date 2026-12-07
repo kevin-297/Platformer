@@ -1,7 +1,6 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 public record InputFrame(

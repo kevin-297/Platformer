@@ -1,4 +1,10 @@
-package com.platformer.core;
+package com.platformer.core.world;
+
+import com.platformer.core.Player;
+import com.platformer.core.connection.Command;
+import com.platformer.core.connection.Intent;
+import com.platformer.core.world.terrain.TerrainGen;
+import com.platformer.core.world.terrain.WorldView;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -133,7 +139,7 @@ public class World implements WorldView {
         return y >= map.length || y < 0 || x >= map[0].length || x < 0 || Block.fromID(map[y][x]).solid;
     }
 
-    public void update(double dt, Intent input,List<Command> commands) {
+    public void update(double dt, Intent input, List<Command> commands) {
         for(Command command:commands){
             switch (command){
                 case Command.SelectSlot s-> player.selectSlot(s.slot());

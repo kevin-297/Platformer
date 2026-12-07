@@ -1,4 +1,4 @@
-package com.platformer.core;
+package com.platformer.core.world.terrain;
 
 public final class Noise {
     private Noise() {}

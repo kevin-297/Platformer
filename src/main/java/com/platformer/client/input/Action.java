@@ -1,4 +1,4 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 public enum Action {
     PRIMARY(Type.HELD,Scope.GLOBAL),SECONDARY(Type.HELD,Scope.GLOBAL),

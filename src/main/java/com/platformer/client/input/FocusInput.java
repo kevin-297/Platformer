@@ -1,7 +1,8 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+
 import java.util.List;
 
 public class FocusInput extends FocusAdapter {

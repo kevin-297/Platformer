@@ -1,9 +1,23 @@
 package com.platformer.client;
 
-import com.platformer.core.*;
+import com.platformer.client.input.*;
+import com.platformer.client.rendering.Camera;
+import com.platformer.client.rendering.HUD;
+import com.platformer.client.rendering.Renderer;
+import com.platformer.client.rendering.Texture;
+import com.platformer.core.Game;
+import com.platformer.core.connection.ClientController;
+import com.platformer.core.connection.Snapshot;
+import com.platformer.core.world.Reach;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JPanel;
+
+import java.awt.Graphics2D;
+import java.awt.Graphics;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Point;
+
 import java.util.List;
 
 public class Pane extends JPanel {
@@ -20,7 +34,7 @@ public class Pane extends JPanel {
 
     private final Game game;
     private final ClientController controller;
-    private final Renderer renderer;
+    private final com.platformer.client.rendering.Renderer renderer;
     private final HUD hud;
 
     private final KeyInput keyboard =new KeyInput();
@@ -37,7 +51,7 @@ public class Pane extends JPanel {
         this.game=game;
         this.controller=controller;
         
-        this.renderer=new Renderer(camera,texture,game.getWorldView());
+        this.renderer=new com.platformer.client.rendering.Renderer(camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
         init();
@@ -116,7 +130,7 @@ public class Pane extends JPanel {
     private void outline(Graphics2D g,Snapshot snapshot) {
         g.setColor(Color.black);
 
-        int T=Renderer.TILE_SIZE;
+        int T= Renderer.TILE_SIZE;
         Point tile=selection.getSelectedTile();
 
         if(Reach.canReach(snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))

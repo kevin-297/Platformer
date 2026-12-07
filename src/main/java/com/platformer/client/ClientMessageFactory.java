@@ -1,13 +1,15 @@
 package com.platformer.client;
 
-import com.platformer.core.ClientMessage;
-import com.platformer.core.Command;
-import com.platformer.core.Intent;
+import com.platformer.client.input.Action;
+import com.platformer.client.input.InputFrame;
+import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.connection.Command;
+import com.platformer.core.connection.Intent;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import java.awt.*;
+import java.awt.Point;
 
 public class ClientMessageFactory {
 

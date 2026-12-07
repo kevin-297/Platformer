@@ -1,4 +1,6 @@
-package com.platformer.core;
+package com.platformer.core.world.terrain;
+
+import com.platformer.core.world.Block;
 
 public record TerrainSettings(int base,
                               double amplitude,

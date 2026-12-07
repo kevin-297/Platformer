@@ -1,4 +1,4 @@
-package com.platformer.core;
+package com.platformer.core.connection;
 
 public record Intent   (
                         float moveX,

@@ -1,4 +1,4 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 public record Control(Device device, int code) {
 

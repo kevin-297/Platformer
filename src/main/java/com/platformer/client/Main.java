@@ -1,10 +1,11 @@
 package com.platformer.client;
 
-import com.platformer.core.ClientController;
+import com.platformer.core.connection.ClientController;
 import com.platformer.core.Game;
-import com.platformer.core.World;
+import com.platformer.core.world.World;
 
-import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class Main extends JFrame {
 

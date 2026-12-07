@@ -1,8 +1,14 @@
-package com.platformer.client;
+package com.platformer.client.rendering;
 
-import com.platformer.core.*;
+import com.platformer.core.Player;
+import com.platformer.core.connection.Snapshot;
+import com.platformer.core.world.Block;
+import com.platformer.core.world.terrain.WorldView;
 
-import java.awt.*;
+import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.Color;
+
 
 public class HUD {
 
@@ -15,7 +21,7 @@ public class HUD {
 
     }
 
-    public void paint(Graphics g,Snapshot snapshot){
+    public void paint(Graphics g, Snapshot snapshot){
         int BLOCK_SIZE=16;
         Rectangle r =g.getClipBounds();
         Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);

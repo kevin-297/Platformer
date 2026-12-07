@@ -1,6 +1,11 @@
 package com.platformer.client;
 
-import java.awt.*;
+import com.platformer.client.input.MouseInput;
+import com.platformer.client.rendering.Camera;
+import com.platformer.client.rendering.Renderer;
+
+import java.awt.Rectangle;
+import java.awt.Point;
 
 public class TileSelector {
 
@@ -14,7 +19,7 @@ public class TileSelector {
 
     public Point getSelectedTile(){
         Rectangle cam=camera.getCamera();
-        int tx=Math.floorDiv(mouse.getX()+cam.x,Renderer.TILE_SIZE);
+        int tx=Math.floorDiv(mouse.getX()+cam.x, Renderer.TILE_SIZE);
         int ty=Math.floorDiv(mouse.getY()+cam.y,Renderer.TILE_SIZE);
 
         return new Point(tx,ty);

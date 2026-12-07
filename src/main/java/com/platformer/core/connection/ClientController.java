@@ -1,4 +1,4 @@
-package com.platformer.core;
+package com.platformer.core.connection;
 
 import java.util.ArrayList;
 import java.util.List;

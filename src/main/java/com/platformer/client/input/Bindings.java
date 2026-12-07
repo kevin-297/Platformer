@@ -1,4 +1,4 @@
-package com.platformer.client;
+package com.platformer.client.input;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;

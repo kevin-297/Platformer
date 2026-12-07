@@ -1,6 +1,6 @@
-package com.platformer.client;
+package com.platformer.client.rendering;
 
-import com.platformer.core.Block;
+import com.platformer.core.world.Block;
 
 import java.awt.*;
 import java.util.EnumMap;

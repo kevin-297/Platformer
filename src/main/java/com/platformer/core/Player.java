@@ -1,5 +1,10 @@
 package com.platformer.core;
 
+import com.platformer.core.connection.Intent;
+import com.platformer.core.world.World;
+import com.platformer.core.world.Block;
+import com.platformer.core.world.terrain.WorldView;
+
 public class Player {
 
     private double tileX, tileY;
