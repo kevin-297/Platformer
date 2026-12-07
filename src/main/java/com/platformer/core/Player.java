@@ -10,7 +10,7 @@ public class Player {
     private double tileX, tileY;
     private double tileVX, tileVY;
 
-    private volatile int selectedSlot = 1;
+    private int selectedSlot = 0;
     private static final int SLOT_COUNT=3;
 
     private boolean onGround = false;

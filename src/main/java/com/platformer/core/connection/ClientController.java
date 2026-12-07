@@ -9,7 +9,7 @@ public class ClientController {
 
     private record StampedIntent(Intent intent,long timestamp){}
 
-    private final long INTENT_EXPIRY =50_000_000L;
+    private static final long INTENT_EXPIRY =50_000_000L;
 
     private volatile StampedIntent intent=new StampedIntent(Intent.empty(),0);
     private final Queue<Command> commands=new ConcurrentLinkedQueue<>();
@@ -20,7 +20,8 @@ public class ClientController {
     }
 
     public Intent poll(){
-        return System.nanoTime() - this.intent.timestamp() < INTENT_EXPIRY ? intent.intent() : Intent.empty();
+        StampedIntent s = this.intent;
+        return System.nanoTime() - s.timestamp() < INTENT_EXPIRY ? s.intent() : Intent.empty();
     }
 
     public List<Command> drainCommands(){
