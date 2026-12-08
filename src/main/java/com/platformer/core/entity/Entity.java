@@ -122,5 +122,33 @@ public abstract class Entity {
         handleActions(intent,world);
     }
 
+    public double getX() {
+        return x;
+    }
+    public double getY() {
+        return y;
+    }
+    public double getWidth() {
+        return type.width;
+    }
+    public double getHeight() {
+        return type.height;
+    }
 
+    public boolean overlapsTile(int tx, int ty) {
+        double x0 = getX();
+        double y0 = getY();
+        return (tx + 1 > x0 &&
+                ty + 1 > y0 &&
+                tx < x0 + getWidth() &&
+                ty < y0 + getHeight());
+
+    }
+
+    public boolean canAct() {
+        return cooldown <= 0;
+    }
+    public void resetCoolDown() {
+        cooldown = type.movement.actionDelay();
+    }
 }

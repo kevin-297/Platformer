@@ -16,19 +16,6 @@ public class Player extends Entity {
         super(EntityType.HUMAN,tileX,tileY);
     }
 
-    public double getX() {
-        return x;
-    }
-    public double getY() {
-        return y;
-    }
-    public double getWidth() {
-        return type.width;
-    }
-    public double getHeight() {
-        return type.height;
-    }
-
     public void selectSlot(int slot){
         if(0<=slot && slot<SLOT_COUNT)
             this.selectedSlot=slot;
@@ -43,31 +30,11 @@ public class Player extends Entity {
         return selectedSlot;
     }
 
-    public boolean overlapsTile(int tx, int ty) {
-
-        double x0 = getX();
-        double y0 = getY();
-        return (tx + 1 > x0 &&
-                ty + 1 > y0 &&
-                tx < x0 + getWidth() &&
-                ty < y0 + getHeight());
-
-    }
-    public boolean canAct() {
-        return cooldown <= 0;
-    }
-    public void resetCoolDown() {
-        cooldown = type.movement.actionDelay();
-    }
-
-    @Override
-    protected void handleIntent(Intent intent) {
+    @Override protected void handleIntent(Intent intent) {
         moveX=intent.moveX();
         moveY=intent.moveY();
     }
-
-    @Override
-    protected void handleCommands(List<Command> commands) {
+    @Override protected void handleCommands(List<Command> commands) {
         for(Command command:commands) {
             switch (command) {
                 case Command.SelectSlot s -> selectSlot(s.slot());
@@ -75,9 +42,7 @@ public class Player extends Entity {
             }
         }
     }
-
-    @Override
-    protected void handleActions(Intent intent, World world) {
+    @Override protected void handleActions(Intent intent, World world) {
         if(canAct()){
             int tx=intent.targetX();
             int ty=intent.targetY();
