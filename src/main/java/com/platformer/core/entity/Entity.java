@@ -10,7 +10,7 @@ import java.util.List;
 
 public abstract class Entity {
 
-    private final double EPS = 0.0001;
+    private static final double EPS = 0.0001;
 
     protected double moveX,moveY;
 
@@ -44,7 +44,7 @@ public abstract class Entity {
         vy = Math.min(vy, type.movement.maxFallSpeed());
 
         onGround = false;
-        y += y * dt;
+        y += vy * dt;
 
         int topTile = (int) Math.floor(y);
         int downTile = (int) Math.floor(y + type.height - EPS);
