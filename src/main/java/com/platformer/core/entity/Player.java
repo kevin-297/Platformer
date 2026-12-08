@@ -5,6 +5,8 @@ import com.platformer.core.connection.Intent;
 import com.platformer.core.world.World;
 import com.platformer.core.world.Block;
 
+import java.util.List;
+
 public class Player extends Entity {
 
     private int selectedSlot = 0;
@@ -65,10 +67,12 @@ public class Player extends Entity {
     }
 
     @Override
-    protected void handleCommands(Command command) {
-        switch (command){
-            case Command.SelectSlot s-> selectSlot(s.slot());
-            case Command.CycleSlot  s-> cycleSlot(s.delta());
+    protected void handleCommands(List<Command> commands) {
+        for(Command command:commands) {
+            switch (command) {
+                case Command.SelectSlot s -> selectSlot(s.slot());
+                case Command.CycleSlot s -> cycleSlot(s.delta());
+            }
         }
     }
 

@@ -29,7 +29,7 @@ public abstract class Entity {
     }
 
     protected void handleIntent(Intent intent){}
-    protected void handleCommands(Command command) {}
+    protected void handleCommands(List<Command> command) {}
     protected void handleActions(Intent intent,World view){}
 
     protected void physics(double dt, WorldView view){
@@ -114,7 +114,7 @@ public abstract class Entity {
         Intent intent=input.intent();
         List<Command> commands= input.commands();
 
-        for (Command command : commands) handleCommands(command);
+        handleCommands(commands);
         handleIntent(intent);
 
         physics(dt,world);
