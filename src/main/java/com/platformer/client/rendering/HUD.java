@@ -1,6 +1,7 @@
 package com.platformer.client.rendering;
 
-import com.platformer.core.Player;
+import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.Block;
 import com.platformer.core.world.WorldView;
@@ -32,8 +33,8 @@ public class HUD {
         g.setColor(Color.black);
         g.drawRect(block.x,block.y,block.width,block.height);
 
-        var playerX=snapshot.playerX()+Player.WIDTH/2D;
-        var playerY=view.getWorldHeight()-(snapshot.playerY()+Player.HEIGHT);
+        var playerX=snapshot.playerX()+ EntityType.HUMAN.width/2D;
+        var playerY=view.getWorldHeight()-(snapshot.playerY()+EntityType.HUMAN.height);
         g.drawString(String.format("%.2f,%.2f", playerX, playerY), 10, 10);
 
     }

@@ -1,6 +1,7 @@
 package com.platformer.core;
 
 import com.platformer.core.connection.ClientController;
+import com.platformer.core.connection.ClientMessage;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;
@@ -50,7 +51,7 @@ public class Game {
 
                 tick++;
 
-                world.update(STEP,controller.poll(),controller.drainCommands());
+                world.update(STEP,new ClientMessage(controller.poll(),controller.drainCommands()));
                 snapshot=buildSnapshot(tick);
 
                 next+=NANO_STEP;

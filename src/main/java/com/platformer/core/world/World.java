@@ -1,6 +1,8 @@
 package com.platformer.core.world;
 
-import com.platformer.core.Player;
+import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Command;
 import com.platformer.core.connection.Intent;
 import com.platformer.core.world.terrain.TerrainGen;
@@ -28,13 +30,13 @@ public class World implements WorldView {
         TILE_HEIGHT=map.length;
         TILE_WIDTH=map[0].length;
 
-        player=new Player(spawnX(),spawnY());
+        player=new Player(spawnX(),spawnY(EntityType.HUMAN));
     }
 
-    private double spawnY() {
+    private double spawnY(EntityType type) {
         int x=(int)Math.floor(spawnX());
         for(int ty=0;ty<TILE_HEIGHT;ty++)
-            if(Block.fromID(map[ty][x]).solid)return ty-Player.HEIGHT;
+            if(Block.fromID(map[ty][x]).solid)return ty-type.height;
         return 0;
     }
     private double spawnX() {
@@ -138,27 +140,7 @@ public class World implements WorldView {
         return y >= map.length || y < 0 || x >= map[0].length || x < 0 || Block.fromID(map[y][x]).solid;
     }
 
-    public void update(double dt, Intent input, List<Command> commands) {
-        for(Command command:commands){
-            switch (command){
-                case Command.SelectSlot s-> player.selectSlot(s.slot());
-                case Command.CycleSlot  s-> player.cycleSlot(s.delta());
-            }
-        }
-        player.update(dt,input,this);
-        handleActions(player,input);
-    }
-
-    private void handleActions(Player player, Intent input) {
-        if(player.canAct()){
-            int tx=input.targetX();
-            int ty=input.targetY();
-
-            if(input.secondary()&&placeBlock(tx,ty, player.getSelectedBlock()))
-                player.resetCoolDown();
-            else if(input.primary()&&breakBlock(tx,ty))
-                player.resetCoolDown();
-
-        }
+    public void update(double dt, ClientMessage message) {
+        player.update(dt,message,this);
     }
 }

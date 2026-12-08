@@ -1,0 +1,126 @@
+package com.platformer.core.entity;
+
+import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.connection.Command;
+import com.platformer.core.connection.Intent;
+import com.platformer.core.world.World;
+import com.platformer.core.world.WorldView;
+
+import java.util.List;
+
+public abstract class Entity {
+
+    private final double EPS = 0.0001;
+
+    protected double moveX,moveY;
+
+    protected double x,y;
+    protected double vx,vy;
+
+    protected boolean onGround;
+    protected double cooldown;
+
+    protected final EntityType type;
+
+    protected Entity(EntityType type,double x,double y){
+        this.type=type;
+        this.x=x;
+        this.y=y;
+    }
+
+    protected void handleIntent(Intent intent){}
+    protected void handleCommands(Command command) {}
+    protected void handleActions(Intent intent,World view){}
+
+    protected void physics(double dt, WorldView view){
+        cooldown = Math.max(0, cooldown - dt);
+
+        double tileAY = World.GRAVITY;
+        vy += tileAY * dt;
+
+        if (moveY<0 && onGround)
+            vy = -type.movement.jumpSpeed();
+
+        vy = Math.min(vy, type.movement.maxFallSpeed());
+
+        onGround = false;
+        y += y * dt;
+
+        int topTile = (int) Math.floor(y);
+        int downTile = (int) Math.floor(y + type.height - EPS);
+        int leftTile = (int) Math.floor(x);
+        int rightTile = (int) Math.floor(x + type.width - EPS);
+
+        if (vy != 0) {
+            for (int tx = leftTile; tx <= rightTile; tx++) {
+                int ty = (vy > 0) ? downTile : topTile;
+                if (view.isSolid(tx, ty)) {
+                    if (vy > 0) {
+                        y = ty - type.height;
+                        onGround = true;
+                    } else
+                        y = ty + 1;
+                    vy = 0;
+                    break;
+                }
+            }
+        }
+
+        int dir = (int) Math.signum(moveX);
+
+        double tileAX;
+
+        if (dir != 0) {
+            if (vx != 0 && dir != Math.signum(vx))
+                tileAX = dir * type.movement.turnAcceleration();
+            else
+                tileAX = dir * type.movement.hAcceleration();
+            vx += tileAX * dt;
+        } else {
+            double drop = type.movement.friction() * dt;
+            if (Math.abs(vx) <= drop)
+                vx = 0;
+            else
+                vx -= Math.signum(vx) * drop;
+        }
+
+        if (Math.abs(vx) > type.movement.maxHSpeed())
+            vx = Math.signum(vx) * type.movement.maxHSpeed();
+
+        x += vx * dt;
+
+        topTile = (int) Math.floor(y);
+        downTile = (int) Math.floor(y + type.height - EPS);
+        leftTile = (int) Math.floor(x);
+        rightTile = (int) Math.floor(x + type.width - EPS);
+
+        if (vx != 0) {
+            for (int ty = topTile; ty <= downTile; ty++) {
+                int tx = (vx > 0) ? rightTile : leftTile;
+                if (view.isSolid(tx, ty)) {
+                    if (vx > 0)
+                        x = tx - type.width;
+                    else
+                        x = tx + 1;
+                    vx = 0;
+                    break;
+                }
+            }
+        }
+    }
+
+    public final void update(double dt, ClientMessage input, World world){
+
+        Intent intent=input.intent();
+        List<Command> commands= input.commands();
+
+        for (Command command : commands) handleCommands(command);
+        handleIntent(intent);
+
+        physics(dt,world);
+
+        handleActions(intent,world);
+    }
+
+
+}

@@ -1,6 +1,7 @@
 package com.platformer.client.rendering;
 
-import com.platformer.core.Player;
+import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.WorldView;
 
@@ -28,8 +29,8 @@ public class Camera {
 
         int px=(int)Math.round(snapshot.playerX()*Renderer.TILE_SIZE);
         int py=(int)Math.round(snapshot.playerY()*Renderer.TILE_SIZE);
-        int pw=(int)Math.round(Player.WIDTH*Renderer.TILE_SIZE);
-        int ph=(int)Math.round(Player.HEIGHT*Renderer.TILE_SIZE);
+        int pw=(int)Math.round(EntityType.HUMAN.width*Renderer.TILE_SIZE);
+        int ph=(int)Math.round(EntityType.HUMAN.height*Renderer.TILE_SIZE);
 
         double playerX=px+pw/2;
         double playerY=py+ph/2;
