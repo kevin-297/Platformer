@@ -24,13 +24,16 @@ public class HUD {
     public void paint(Graphics g, Snapshot snapshot){
         int BLOCK_SIZE=16;
         Rectangle r =g.getClipBounds();
-        Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
+        Rectangle selected =new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
 
-        g.setColor(texture.getBlockColor(snapshot.inventory()[snapshot.selected()]));
-        g.fillRect(block.x,block.y,block.width,block.height);
+        Block block=snapshot.inventory()[snapshot.selected()];
+        if(block!=null) {
+            g.setColor(texture.getBlockColor(block));
+            g.fillRect(selected.x, selected.y, selected.width, selected.height);
+        }
 
         g.setColor(Color.black);
-        g.drawRect(block.x,block.y,block.width,block.height);
+        g.drawRect(selected.x, selected.y, selected.width, selected.height);
 
         var playerX=snapshot.playerX()+ EntityType.HUMAN.width/2D;
         var playerY=view.getWorldHeight()-(snapshot.playerY()+EntityType.HUMAN.height);

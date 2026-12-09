@@ -2,6 +2,7 @@ package com.platformer.core.entity;
 
 import com.platformer.core.connection.Command;
 import com.platformer.core.connection.Intent;
+import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 
 import java.util.List;
@@ -29,7 +30,10 @@ public class Player extends Entity {
             int tx=intent.targetX();
             int ty=intent.targetY();
 
-            if(intent.secondary()&&world.placeBlock(tx,ty, getSelectedBlock()))
+            Block block =getSelectedBlock();
+            if(block==null)return;
+
+            if(intent.secondary()&&world.placeBlock(tx,ty, block))
                 resetCoolDown();
             else if(intent.primary()&&world.breakBlock(tx,ty))
                 resetCoolDown();

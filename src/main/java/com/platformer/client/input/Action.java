@@ -6,7 +6,9 @@ public enum Action {
     RIGHT(Type.HELD,Scope.GLOBAL),
     LEFT(Type.HELD,Scope.GLOBAL),
     NEXT_SLOT(Type.EVENT,Scope.GLOBAL,+1),PREV_SLOT(Type.EVENT,Scope.GLOBAL,-1),
-    SLOT1(Type.EVENT,Scope.GLOBAL,0),SLOT2(Type.EVENT,Scope.GLOBAL,1),SLOT3(Type.EVENT,Scope.GLOBAL,2);
+    SLOT1(Type.EVENT,Scope.GLOBAL,0),SLOT2(Type.EVENT,Scope.GLOBAL,1),SLOT3(Type.EVENT,Scope.GLOBAL,2),
+    SLOT4(Type.EVENT,Scope.GLOBAL,3),SLOT5(Type.EVENT,Scope.GLOBAL,4),SLOT6(Type.EVENT,Scope.GLOBAL,5),
+    SLOT7(Type.EVENT,Scope.GLOBAL,6),SLOT8(Type.EVENT,Scope.GLOBAL,7),SLOT9(Type.EVENT,Scope.GLOBAL,8);
 
     public enum Type {
         HELD, EVENT

@@ -84,6 +84,7 @@ public class World implements WorldView {
         return true;
     }
     public boolean placeBlock(int tx,int ty,Block block){
+        if(block==null)return false;
         if(!inBounds(tx,ty) || !Reach.canReach(player.getX(),player.getY(),tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(player.overlapsTile(tx,ty))return false;

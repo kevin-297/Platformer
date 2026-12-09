@@ -25,7 +25,7 @@ public class ClientMessageFactory {
 
         for (Action act : frame.events()) {
             switch (act) {
-                case SLOT1, SLOT2, SLOT3  -> commands.add(new Command.SelectSlot(act.arg));
+                case SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, SLOT6, SLOT7, SLOT8, SLOT9  -> commands.add(new Command.SelectSlot(act.arg));
                 case NEXT_SLOT, PREV_SLOT -> commands.add(new Command.CycleSlot(act.arg));
                 default -> { }
             }

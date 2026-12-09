@@ -39,6 +39,13 @@ public class Bindings {
         bind(new Control(Device.KEYBOARD,KeyEvent.VK_1),Action.SLOT1);
         bind(new Control(Device.KEYBOARD,KeyEvent.VK_2),Action.SLOT2);
         bind(new Control(Device.KEYBOARD,KeyEvent.VK_3),Action.SLOT3);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_4),Action.SLOT4);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_5),Action.SLOT5);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_6),Action.SLOT6);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_7),Action.SLOT7);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_8),Action.SLOT8);
+        bind(new Control(Device.KEYBOARD,KeyEvent.VK_9),Action.SLOT9);
+
     }
 
     public Action get(Control control){
