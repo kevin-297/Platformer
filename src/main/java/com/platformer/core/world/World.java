@@ -1,11 +1,10 @@
 package com.platformer.core.world;
 
-import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.connection.*;
 import com.platformer.core.entity.Entity;
+import com.platformer.core.entity.EntityControl;
 import com.platformer.core.entity.EntityType;
 import com.platformer.core.entity.Player;
-import com.platformer.core.connection.Command;
-import com.platformer.core.connection.Intent;
 import com.platformer.core.world.terrain.TerrainGen;
 
 import java.io.InputStream;
@@ -13,7 +12,7 @@ import java.io.InputStreamReader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-
+import java.util.ArrayList;
 import java.util.List;
 
 public class World implements WorldView {
@@ -25,16 +24,23 @@ public class World implements WorldView {
     private final int TILE_HEIGHT;
 
     private final Player player;
+    private final List<EntityControl> entities=new ArrayList<>();
 
-    public World(byte[][] map){
+    public World(byte[][] map, ClientController controller){
         this.map=map;
-        TILE_HEIGHT=map.length;
-        TILE_WIDTH=map[0].length;
+        this.TILE_HEIGHT=map.length;
+        this.TILE_WIDTH=map[0].length;
 
         player=new Player(spawnX(),spawnY(EntityType.HUMAN));
         player.acquireBlock(Block.DIRT);
         player.acquireBlock(Block.GRASS);
         player.acquireBlock(Block.STONE);
+
+        spawn(player,controller);
+    }
+
+    private void spawn(Entity entity, Controller controller){
+        entities.add(new EntityControl(entity,controller));
     }
 
     private double spawnY(EntityType type) {
@@ -45,13 +51,6 @@ public class World implements WorldView {
     }
     private double spawnX() {
         return TILE_WIDTH/2D;
-    }
-
-    public static World fromSeed(long seed,int width,int height){
-        return new World(World.genMap(seed,width,height));
-    }
-    public static World fromFile(String filePath){
-        return new World(World.loadMap(filePath));
     }
 
     public int getWorldWidth(){
@@ -136,8 +135,9 @@ public class World implements WorldView {
         return y >= map.length || y < 0 || x >= map[0].length || x < 0 || Block.fromID(map[y][x]).solid;
     }
 
-    public void update(double dt, ClientMessage message) {
-        player.update(dt,message,this);
+    public void update(double dt) {
+        for(EntityControl pair:entities)
+            pair.entity().update(dt,pair.controller().poll(),this);
     }
 
     public Block[] getPlayerInventory() {

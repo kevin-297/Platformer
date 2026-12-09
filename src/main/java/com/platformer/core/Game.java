@@ -18,13 +18,11 @@ public class Game {
 
     private final Thread thread;
     private final World world;
-    private final ClientController controller;
 
-    public Game(World world,ClientController controller){
-        this.world=world;
+    public Game(ClientController controller){
+        this.world=new World(World.genMap(123,700,500),controller);
         this.thread=new Thread(this::loop);
 
-        this.controller=controller;
         this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY(),world.getPlayerInventory(),world.getSelectedSlot());
     }
 
@@ -51,7 +49,7 @@ public class Game {
 
                 tick++;
 
-                world.update(STEP,controller.poll());
+                world.update(STEP);
                 snapshot=buildSnapshot(tick);
 
                 next+=NANO_STEP;

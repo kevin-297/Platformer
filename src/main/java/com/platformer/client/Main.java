@@ -10,7 +10,7 @@ import javax.swing.SwingUtilities;
 public class Main extends JFrame {
 
     private final ClientController controller=new ClientController();
-    private final Game game=new Game(World.fromSeed(123,700,500),controller);
+    private final Game game=new Game(controller);
     private final Pane pane=new Pane(game,controller);
 
     public Main(){
