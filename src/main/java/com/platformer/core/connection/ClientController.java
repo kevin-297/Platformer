@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-public class ClientController {
+public class ClientController implements Controller{
 
     private record StampedIntent(Intent intent,long timestamp){}
 
@@ -19,21 +19,17 @@ public class ClientController {
         this.intent = new StampedIntent(message.intent(),System.nanoTime());
     }
 
-    public Intent poll(){
+    public ClientMessage poll(){
         StampedIntent s = this.intent;
-        return System.nanoTime() - s.timestamp() < INTENT_EXPIRY ? s.intent() : Intent.empty();
-    }
 
-    public List<Command> drainCommands(){
         List<Command> out=new ArrayList<>();
 
         Command command;
         while((command=commands.poll())!=null)
             out.add(command);
 
-        return out;
-
+        ClientMessage message=new ClientMessage(s.intent,out);
+        return System.nanoTime() - s.timestamp() < INTENT_EXPIRY ? message : new ClientMessage(Intent.empty(),out);
     }
-
 
 }

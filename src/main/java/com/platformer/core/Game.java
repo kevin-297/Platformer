@@ -51,7 +51,7 @@ public class Game {
 
                 tick++;
 
-                world.update(STEP,new ClientMessage(controller.poll(),controller.drainCommands()));
+                world.update(STEP,controller.poll());
                 snapshot=buildSnapshot(tick);
 
                 next+=NANO_STEP;
