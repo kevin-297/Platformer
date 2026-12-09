@@ -25,7 +25,7 @@ public class Game {
         this.thread=new Thread(this::loop);
 
         this.controller=controller;
-        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY(),world.getSelectedSlot());
+        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY(),world.getPlayerInventory(),world.getSelectedSlot());
     }
 
     public WorldView getWorldView(){
@@ -36,7 +36,7 @@ public class Game {
     }
 
     private Snapshot buildSnapshot(long tick){
-        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY(),world.getSelectedSlot());
+        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY(),world.getPlayerInventory(),world.getSelectedSlot());
     }
 
     private void loop(){

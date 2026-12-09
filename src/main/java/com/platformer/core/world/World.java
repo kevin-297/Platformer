@@ -31,6 +31,9 @@ public class World implements WorldView {
         TILE_WIDTH=map[0].length;
 
         player=new Player(spawnX(),spawnY(EntityType.HUMAN));
+        player.acquireBlock(Block.DIRT);
+        player.acquireBlock(Block.GRASS);
+        player.acquireBlock(Block.STONE);
     }
 
     private double spawnY(EntityType type) {
@@ -67,15 +70,6 @@ public class World implements WorldView {
     }
     public int getSelectedSlot(){
         return player.getSelectedSlot();
-    }
-    public Block getSelectedBlock(){
-        return player.getSelectedBlock();
-    }
-    public double getPlayerWidth(){
-        return player.getWidth();
-    }
-    public double getPlayerHeight(){
-        return player.getHeight();
     }
 
     private boolean inBounds(int tx,int ty){
@@ -142,5 +136,9 @@ public class World implements WorldView {
 
     public void update(double dt, ClientMessage message) {
         player.update(dt,message,this);
+    }
+
+    public Block[] getPlayerInventory() {
+        return player.getInventory();
     }
 }

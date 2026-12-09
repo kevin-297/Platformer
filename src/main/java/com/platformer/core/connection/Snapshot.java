@@ -1,4 +1,6 @@
 package com.platformer.core.connection;
 
-public record Snapshot(long tick,double playerX,double playerY,int slot) {
+import com.platformer.core.world.Block;
+
+public record Snapshot(long tick, double playerX, double playerY, Block[] inventory, int selected) {
 }

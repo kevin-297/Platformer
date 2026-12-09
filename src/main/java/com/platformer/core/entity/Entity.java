@@ -3,6 +3,8 @@ package com.platformer.core.entity;
 import com.platformer.core.connection.ClientMessage;
 import com.platformer.core.connection.Command;
 import com.platformer.core.connection.Intent;
+
+import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;
 
@@ -20,12 +22,30 @@ public abstract class Entity {
     protected boolean onGround;
     protected double cooldown;
 
+    protected final Inventory inventory;
     protected final EntityType type;
 
     protected Entity(EntityType type,double x,double y){
         this.type=type;
+        this.inventory=new Inventory(type.storage);
         this.x=x;
         this.y=y;
+    }
+
+    protected boolean select(int slot){
+        return inventory.select(slot);
+    }
+    protected void cycle(int delta){
+        inventory.cycle(delta);
+    }
+    public Block getSelectedBlock(){
+        return inventory.get(inventory.getSelected());
+    }
+    public int getSelectedSlot(){
+        return inventory.getSelected();
+    }
+    public boolean acquireBlock(Block block){
+        return inventory.add(block);
     }
 
     protected void handleIntent(Intent intent){}
@@ -110,7 +130,6 @@ public abstract class Entity {
     }
 
     public final void update(double dt, ClientMessage input, World world){
-
         Intent intent=input.intent();
         List<Command> commands= input.commands();
 
@@ -150,5 +169,13 @@ public abstract class Entity {
     }
     public void resetCoolDown() {
         cooldown = type.movement.actionDelay();
+    }
+
+    public Block[] getInventory() {
+
+        Block[] out=new Block[inventory.getCapacity()];
+        for(int i=0;i<out.length;i++)
+            out[i]=inventory.get(i);
+        return out;
     }
 }

@@ -1,7 +1,6 @@
 package com.platformer.client.rendering;
 
 import com.platformer.core.entity.EntityType;
-import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.Block;
 import com.platformer.core.world.WorldView;
@@ -27,7 +26,7 @@ public class HUD {
         Rectangle r =g.getClipBounds();
         Rectangle block=new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
 
-        g.setColor(texture.getBlockColor(Block.fromID(snapshot.slot()+1)));
+        g.setColor(texture.getBlockColor(snapshot.inventory()[snapshot.selected()]));
         g.fillRect(block.x,block.y,block.width,block.height);
 
         g.setColor(Color.black);
