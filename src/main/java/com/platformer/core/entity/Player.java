@@ -31,9 +31,8 @@ public class Player extends Entity {
             int ty=intent.targetY();
 
             Block block =getSelectedBlock();
-            if(block==null)return;
 
-            if(intent.secondary()&&world.placeBlock(this,tx,ty, block))
+            if(intent.secondary()&&block!=null&&world.placeBlock(this,tx,ty, block))
                 resetCoolDown();
             else if(intent.primary()&&world.breakBlock(this,tx,ty))
                 resetCoolDown();

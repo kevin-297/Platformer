@@ -27,6 +27,7 @@ public class Inventory {
         return true;
     }
     public void cycle(int delta){
+        if(getCapacity()==0)return;
         select(Math.floorMod(getSelected() + delta, getCapacity()));
     }
 
