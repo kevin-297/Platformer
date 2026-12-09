@@ -33,9 +33,9 @@ public class Player extends Entity {
             Block block =getSelectedBlock();
             if(block==null)return;
 
-            if(intent.secondary()&&world.placeBlock(tx,ty, block))
+            if(intent.secondary()&&world.placeBlock(this,tx,ty, block))
                 resetCoolDown();
-            else if(intent.primary()&&world.breakBlock(tx,ty))
+            else if(intent.primary()&&world.breakBlock(this,tx,ty))
                 resetCoolDown();
 
         }

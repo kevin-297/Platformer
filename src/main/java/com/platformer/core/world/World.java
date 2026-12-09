@@ -1,6 +1,7 @@
 package com.platformer.core.world;
 
 import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.entity.Entity;
 import com.platformer.core.entity.EntityType;
 import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Command;
@@ -76,18 +77,18 @@ public class World implements WorldView {
         return tx>=0 && tx<TILE_WIDTH && ty>=0 && ty<TILE_HEIGHT;
     }
 
-    public boolean breakBlock(int tx,int ty){
-        if(!inBounds(tx,ty) || !Reach.canReach(player.getX(),player.getY(),tx,ty)) return false;
+    public boolean breakBlock(Entity actor, int tx,int ty){
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getX(),actor.getY(),tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
         return true;
     }
-    public boolean placeBlock(int tx,int ty,Block block){
+    public boolean placeBlock(Entity actor, int tx, int ty, Block block){
         if(block==null)return false;
-        if(!inBounds(tx,ty) || !Reach.canReach(player.getX(),player.getY(),tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getX(),actor.getY(),tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
-        if(player.overlapsTile(tx,ty))return false;
+        if(actor.overlapsTile(tx,ty))return false;
         map[ty][tx]=(byte)block.ordinal();
         return true;
     }
