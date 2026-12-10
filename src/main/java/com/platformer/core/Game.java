@@ -24,7 +24,7 @@ public class Game {
     private final Player player;
 
     public Game(ClientController controller){
-        this.world=new World(World.genMap(123,700,500));
+        this.world=World.fromSeed(123,700,500);
         this.player=new Player(world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
         this.thread=new Thread(this::loop);
 

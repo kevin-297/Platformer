@@ -28,6 +28,13 @@ public class World implements WorldView {
         this.TILE_WIDTH=map[0].length;
     }
 
+    public static World fromSeed(long seed,int width,int height){
+        return new World(World.genMap(seed,width,height));
+    }
+    public static World fromFile(String filePath){
+        return new World(World.loadMap(filePath));
+    }
+
     public void spawn(Entity entity, Controller controller){
         entities.add(new EntityControl(entity,controller));
     }
