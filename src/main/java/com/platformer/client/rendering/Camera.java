@@ -1,7 +1,6 @@
 package com.platformer.client.rendering;
 
 import com.platformer.core.entity.EntityType;
-import com.platformer.core.entity.Player;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.WorldView;
 
@@ -16,7 +15,8 @@ public class Camera {
 
     private double x,y;
     private volatile Position position=new Position(0,0);
-    private int viewWidth,viewHeight;
+    private final int viewWidth;
+    private final int viewHeight;
 
     public Camera(int width,int height){
         viewWidth=width;

@@ -2,7 +2,6 @@ package com.platformer.client;
 
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.Game;
-import com.platformer.core.world.World;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -28,7 +27,7 @@ public class Main extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SwingUtilities.invokeLater(()->{
             Main m = new Main();
             m.setVisible(true);
