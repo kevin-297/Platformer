@@ -24,8 +24,7 @@ public class World implements WorldView {
 
     private final List<EntityControl> entities=new ArrayList<>();
     private final Queue<WorldChange> worldChangeQueue =new ConcurrentLinkedQueue<>();
-
-    private AtomicInteger EID=new AtomicInteger();
+    private final AtomicInteger idCounter=new AtomicInteger();
 
     public World(byte[][] map){
         this.map=map;
@@ -41,7 +40,7 @@ public class World implements WorldView {
     }
 
     public int nextID(){
-        return EID.incrementAndGet();
+        return idCounter.incrementAndGet();
     }
 
     public void spawn(Entity entity, Controller controller){
@@ -51,11 +50,11 @@ public class World implements WorldView {
         worldChangeQueue.add(new WorldChange.Despawn(entity));
     }
 
-    public List<EntityStats> getEntityStats(){
-        List<EntityStats> entityStats=new ArrayList<>();
+    public List<EntityState> getEntityStats(){
+        List<EntityState> entityStats=new ArrayList<>();
         for(EntityControl pair:entities) {
             Entity entity=pair.entity();
-            entityStats.add(new EntityStats(entity.getID(), entity.getType(), entity.getX(), entity.getY()));
+            entityStats.add(entity.getStats());
         }
         return entityStats;
     }
@@ -84,8 +83,8 @@ public class World implements WorldView {
         return tx>=0 && tx<TILE_WIDTH && ty>=0 && ty<TILE_HEIGHT;
     }
 
-    public boolean breakBlock(EntityStats actor, int tx,int ty){
-        if(!inBounds(tx,ty) || !Reach.canReach(actor,tx,ty)) return false;
+    public boolean breakBlock(Entity actor, int tx,int ty){
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getStats(),tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
@@ -93,7 +92,7 @@ public class World implements WorldView {
     }
     public boolean placeBlock(Entity actor, int tx, int ty, Block block){
         if(block==null)return false;
-        var EState=new EntityStats(actor.getID(),actor.getType(),actor.getX(),actor.getY());
+        var EState=actor.getStats();
         if(!inBounds(tx,ty) || !Reach.canReach(EState,tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(actor.overlapsTile(tx,ty))return false;

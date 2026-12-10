@@ -3,14 +3,13 @@ package com.platformer.core;
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.entity.Entity;
-import com.platformer.core.entity.EntityStats;
+import com.platformer.core.entity.EntityState;
 import com.platformer.core.entity.EntityType;
 
 import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.LockSupport;
 
@@ -37,7 +36,12 @@ public class Game {
 
         world.spawn(player,controller);
 
-        this.snapshot=buildSnapshot(0);
+        this.snapshot=new Snapshot(0,
+                player.getId(),
+                List.of(new EntityState(player.getId(),player.getType(),player.getX(),player.getY())),
+                player.getInventory(),
+                player.getSelectedSlot()
+        );
     }
 
     public WorldView getWorldView(){
@@ -48,7 +52,7 @@ public class Game {
     }
 
     private Snapshot buildSnapshot(long tick){
-        return new Snapshot(tick, player.getID(),world.getEntityStats(), player.getInventory(),player.getSelectedSlot());
+        return new Snapshot(tick, player.getId(),world.getEntityStats(), player.getInventory(),player.getSelectedSlot());
     }
 
     private void loop(){

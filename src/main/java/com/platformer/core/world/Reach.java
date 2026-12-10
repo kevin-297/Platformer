@@ -1,11 +1,10 @@
 package com.platformer.core.world;
 
-import com.platformer.core.entity.EntityStats;
-import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.EntityState;
 
 public class Reach {
 
-    public static boolean canReach(EntityStats user, int tx, int ty){
+    public static boolean canReach(EntityState user, int tx, int ty){
         if(user.type().interaction.reach()<=0)return false;
 
         double dx=(tx+0.5)-(user.x()+user.type().width /2);
