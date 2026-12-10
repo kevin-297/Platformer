@@ -44,10 +44,11 @@ public class Renderer {
             }
         }
 
-        var x=(int)Math.round(snapshot.playerX()*TILE_SIZE);
-        var y=(int)Math.round(snapshot.playerY()*TILE_SIZE);
-        var width=(int)Math.round(EntityType.HUMAN.width*TILE_SIZE);
-        var height=(int)Math.round(EntityType.HUMAN.height*TILE_SIZE);
+        var player=snapshot.self();
+        var x=(int)Math.round(player.x()*TILE_SIZE);
+        var y=(int)Math.round(player.y()*TILE_SIZE);
+        var width=(int)Math.round(player.type().width*TILE_SIZE);
+        var height=(int)Math.round(player.type().height*TILE_SIZE);
 
         g.setColor(PLAYER_COLOR);
         g.fillRect(x,y,width,height);

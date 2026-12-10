@@ -35,8 +35,10 @@ public class HUD {
         g.setColor(Color.black);
         g.drawRect(selected.x, selected.y, selected.width, selected.height);
 
-        var playerX=snapshot.playerX()+ EntityType.HUMAN.width/2D;
-        var playerY=view.getWorldHeight()-(snapshot.playerY()+EntityType.HUMAN.height);
+        var player=snapshot.self();
+        var playerX=player.x()+ player.type().width/2D;
+        var playerY=view.getWorldHeight()-(player.y()+player.type().height);
+
         g.drawString(String.format("%.2f,%.2f", playerX, playerY), 10, 10);
 
     }

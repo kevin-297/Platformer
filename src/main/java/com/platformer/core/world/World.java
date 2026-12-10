@@ -1,10 +1,6 @@
 package com.platformer.core.world;
 
-import com.platformer.core.entity.Controller;
-import com.platformer.core.entity.Entity;
-import com.platformer.core.entity.EntityControl;
-import com.platformer.core.entity.EntityType;
-
+import com.platformer.core.entity.*;
 import com.platformer.core.world.terrain.TerrainGen;
 
 import java.io.InputStream;
@@ -16,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class World implements WorldView {
 
@@ -27,6 +24,8 @@ public class World implements WorldView {
 
     private final List<EntityControl> entities=new ArrayList<>();
     private final Queue<WorldChange> worldChangeQueue =new ConcurrentLinkedQueue<>();
+
+    private AtomicInteger EID=new AtomicInteger();
 
     public World(byte[][] map){
         this.map=map;
@@ -41,6 +40,10 @@ public class World implements WorldView {
         return new World(World.loadMap(filePath));
     }
 
+    public int nextID(){
+        return EID.incrementAndGet();
+    }
+
     public void spawn(Entity entity, Controller controller){
         worldChangeQueue.add(new WorldChange.Spawn(new EntityControl(entity,controller)));
     }
@@ -48,6 +51,14 @@ public class World implements WorldView {
         worldChangeQueue.add(new WorldChange.Despawn(entity));
     }
 
+    public List<EntityStats> getEntityStats(){
+        List<EntityStats> entityStats=new ArrayList<>();
+        for(EntityControl pair:entities) {
+            Entity entity=pair.entity();
+            entityStats.add(new EntityStats(entity.getID(), entity.getType(), entity.getX(), entity.getY()));
+        }
+        return entityStats;
+    }
 
     public double playerSpawnY(EntityType type) {
         int x=(int)Math.floor(playerSpawnX());
@@ -73,8 +84,8 @@ public class World implements WorldView {
         return tx>=0 && tx<TILE_WIDTH && ty>=0 && ty<TILE_HEIGHT;
     }
 
-    public boolean breakBlock(Entity actor, int tx,int ty){
-        if(!inBounds(tx,ty) || !Reach.canReach(actor.getType(),actor.getX(),actor.getY(),tx,ty)) return false;
+    public boolean breakBlock(EntityStats actor, int tx,int ty){
+        if(!inBounds(tx,ty) || !Reach.canReach(actor,tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
@@ -82,7 +93,8 @@ public class World implements WorldView {
     }
     public boolean placeBlock(Entity actor, int tx, int ty, Block block){
         if(block==null)return false;
-        if(!inBounds(tx,ty) || !Reach.canReach(actor.getType(),actor.getX(),actor.getY(),tx,ty)) return false;
+        var EState=new EntityStats(actor.getID(),actor.getType(),actor.getX(),actor.getY());
+        if(!inBounds(tx,ty) || !Reach.canReach(EState,tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(actor.overlapsTile(tx,ty))return false;
         map[ty][tx]=(byte)block.ordinal();

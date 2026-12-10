@@ -134,7 +134,8 @@ public class Pane extends JPanel {
         int T= Renderer.TILE_SIZE;
         Point tile=selection.getSelectedTile();
 
-        if(Reach.canReach(EntityType.HUMAN,snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
+        var player=snapshot.self();
+        if(Reach.canReach(player,tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 
     }

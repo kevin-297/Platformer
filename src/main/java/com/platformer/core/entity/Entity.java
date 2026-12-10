@@ -22,11 +22,13 @@ public class Entity {
     private boolean onGround;
     private double cooldown;
 
+    private final int ID;
     private final Inventory inventory;
     private final EntityType type;
 
-    public Entity(EntityType type,double x,double y){
+    public Entity(int id,EntityType type,double x,double y){
         this.type=type;
+        this.ID=id;
         this.inventory=new Inventory(type.storage);
         this.x=x;
         this.y=y;
@@ -70,7 +72,7 @@ public class Entity {
 
             if(intent.secondary()&&block!=null&&world.placeBlock(this,tx,ty, block))
                 resetCoolDown();
-            else if(intent.primary()&&world.breakBlock(this,tx,ty))
+            else if(intent.primary()&&world.breakBlock(new EntityStats(getID(),getType(),x,y),tx,ty))
                 resetCoolDown();
 
         }
@@ -164,6 +166,9 @@ public class Entity {
         handleActions(intent,world);
     }
 
+    public int getID(){
+        return ID;
+    }
     public EntityType getType(){
         return type;
     }
