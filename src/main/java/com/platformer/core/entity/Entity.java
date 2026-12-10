@@ -14,16 +14,16 @@ public class Entity {
 
     private static final double EPS = 0.0001;
 
-    protected double moveX,moveY;
+    private double moveX,moveY;
 
-    protected double x,y;
-    protected double vx,vy;
+    private double x,y;
+    private double vx,vy;
 
-    protected boolean onGround;
-    protected double cooldown;
+    private boolean onGround;
+    private double cooldown;
 
-    protected final Inventory inventory;
-    protected final EntityType type;
+    private final Inventory inventory;
+    private final EntityType type;
 
     public Entity(EntityType type,double x,double y){
         this.type=type;
@@ -32,12 +32,13 @@ public class Entity {
         this.y=y;
     }
 
-    protected boolean select(int slot){
+    private boolean select(int slot){
         return inventory.select(slot);
     }
-    protected void cycle(int delta){
+    private void cycle(int delta){
         inventory.cycle(delta);
     }
+
     public Block getSelectedBlock(){
         return inventory.get(inventory.getSelected());
     }
