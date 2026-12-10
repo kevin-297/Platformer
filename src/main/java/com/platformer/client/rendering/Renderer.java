@@ -1,5 +1,6 @@
 package com.platformer.client.rendering;
 
+import com.platformer.core.entity.EntityState;
 import com.platformer.core.entity.EntityType;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.Block;
@@ -44,14 +45,16 @@ public class Renderer {
             }
         }
 
-        var player=snapshot.self();
-        var x=(int)Math.round(player.x()*TILE_SIZE);
-        var y=(int)Math.round(player.y()*TILE_SIZE);
-        var width=(int)Math.round(player.type().width*TILE_SIZE);
-        var height=(int)Math.round(player.type().height*TILE_SIZE);
+        for(EntityState entity:snapshot.entities()){
+            var x=(int)Math.round(entity.x()*TILE_SIZE);
+            var y=(int)Math.round(entity.y()*TILE_SIZE);
+            var width=(int)Math.round(entity.type().width*TILE_SIZE);
+            var height=(int)Math.round(entity.type().height*TILE_SIZE);
 
-        g.setColor(PLAYER_COLOR);
-        g.fillRect(x,y,width,height);
+            g.setColor(texture.getEntityColor(entity.type()));
+            g.fillRect(x,y,width,height);
+        }
+
 
     }
 
