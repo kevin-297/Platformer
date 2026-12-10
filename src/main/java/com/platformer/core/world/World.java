@@ -1,10 +1,7 @@
 package com.platformer.core.world;
 
 import com.platformer.core.connection.*;
-import com.platformer.core.entity.Entity;
-import com.platformer.core.entity.EntityControl;
-import com.platformer.core.entity.EntityType;
-import com.platformer.core.entity.Player;
+import com.platformer.core.entity.*;
 import com.platformer.core.world.terrain.TerrainGen;
 
 import java.io.InputStream;

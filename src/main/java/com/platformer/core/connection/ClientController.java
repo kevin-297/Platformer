@@ -1,11 +1,13 @@
 package com.platformer.core.connection;
 
+import com.platformer.core.entity.Controller;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-public class ClientController implements Controller{
+public class ClientController implements Controller {
 
     private record StampedIntent(Intent intent,long timestamp){}
 
