@@ -39,7 +39,7 @@ public class World implements WorldView {
         return new World(World.loadMap(filePath));
     }
 
-    public int nextID(){
+    public int nextId(){
         return idCounter.incrementAndGet();
     }
 
@@ -54,7 +54,7 @@ public class World implements WorldView {
         List<EntityState> entityStats=new ArrayList<>();
         for(EntityControl pair:entities) {
             Entity entity=pair.entity();
-            entityStats.add(entity.getStats());
+            entityStats.add(entity.getState());
         }
         return entityStats;
     }
@@ -84,7 +84,7 @@ public class World implements WorldView {
     }
 
     public boolean breakBlock(Entity actor, int tx,int ty){
-        if(!inBounds(tx,ty) || !Reach.canReach(actor.getStats(),tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getState(),tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
@@ -92,7 +92,7 @@ public class World implements WorldView {
     }
     public boolean placeBlock(Entity actor, int tx, int ty, Block block){
         if(block==null)return false;
-        var EState=actor.getStats();
+        var EState=actor.getState();
         if(!inBounds(tx,ty) || !Reach.canReach(EState,tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(actor.overlapsTile(tx,ty))return false;

@@ -172,7 +172,7 @@ public class Entity {
     public EntityType getType(){
         return type;
     }
-    public EntityState getStats(){
+    public EntityState getState(){
         return new EntityState(getId(),getType(),x,y);
     }
     public double getX() {

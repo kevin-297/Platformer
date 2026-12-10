@@ -27,7 +27,7 @@ public class Game {
 
     public Game(ClientController controller){
         this.world=World.fromSeed(123,700,500);
-        this.player=new Entity(world.nextID(),EntityType.HUMAN,world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
+        this.player=new Entity(world.nextId(),EntityType.HUMAN,world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
         this.thread=new Thread(this::loop);
 
         player.acquireBlock(Block.DIRT);
