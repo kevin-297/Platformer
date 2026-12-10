@@ -10,7 +10,7 @@ import com.platformer.core.world.WorldView;
 
 import java.util.List;
 
-public abstract class Entity {
+public class Entity {
 
     private static final double EPS = 0.0001;
 
@@ -25,7 +25,7 @@ public abstract class Entity {
     protected final Inventory inventory;
     protected final EntityType type;
 
-    protected Entity(EntityType type,double x,double y){
+    public Entity(EntityType type,double x,double y){
         this.type=type;
         this.inventory=new Inventory(type.storage);
         this.x=x;
@@ -48,11 +48,33 @@ public abstract class Entity {
         return inventory.add(block);
     }
 
-    protected void handleIntent(Intent intent){}
-    protected void handleCommands(List<Command> command) {}
-    protected void handleActions(Intent intent,World view){}
+    private void handleIntent(Intent intent){
+        moveX=intent.moveX();
+        moveY=intent.moveY();
+    }
+    private void handleCommands(List<Command> commands) {
+        for(Command command:commands) {
+            switch (command) {
+                case Command.SelectSlot s -> select(s.slot());
+                case Command.CycleSlot s -> cycle(s.delta());
+            }
+        }
+    }
+    private void handleActions(Intent intent, World world){
+        if(canAct()){
+            int tx=intent.targetX();
+            int ty=intent.targetY();
 
-    protected void physics(double dt, WorldView view){
+            Block block =getSelectedBlock();
+
+            if(intent.secondary()&&block!=null&&world.placeBlock(this,tx,ty, block))
+                resetCoolDown();
+            else if(intent.primary()&&world.breakBlock(this,tx,ty))
+                resetCoolDown();
+
+        }
+    }
+    private void physics(double dt, WorldView view){
         cooldown = Math.max(0, cooldown - dt);
 
         double tileAY = World.GRAVITY;
@@ -141,6 +163,9 @@ public abstract class Entity {
         handleActions(intent,world);
     }
 
+    public EntityType getType(){
+        return type;
+    }
     public double getX() {
         return x;
     }
@@ -168,7 +193,7 @@ public abstract class Entity {
         return cooldown <= 0;
     }
     public void resetCoolDown() {
-        cooldown = type.movement.actionDelay();
+        cooldown = type.interaction.actionDelay();
     }
 
     public Block[] getInventory() {

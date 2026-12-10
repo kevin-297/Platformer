@@ -74,7 +74,7 @@ public class World implements WorldView {
     }
 
     public boolean breakBlock(Entity actor, int tx,int ty){
-        if(!inBounds(tx,ty) || !Reach.canReach(actor.getX(),actor.getY(),tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getType(),actor.getX(),actor.getY(),tx,ty)) return false;
 
         if(map[ty][tx]==Block.AIR.ordinal())return false;
         map[ty][tx]=(byte)Block.AIR.ordinal();
@@ -82,7 +82,7 @@ public class World implements WorldView {
     }
     public boolean placeBlock(Entity actor, int tx, int ty, Block block){
         if(block==null)return false;
-        if(!inBounds(tx,ty) || !Reach.canReach(actor.getX(),actor.getY(),tx,ty)) return false;
+        if(!inBounds(tx,ty) || !Reach.canReach(actor.getType(),actor.getX(),actor.getY(),tx,ty)) return false;
         if(map[ty][tx]!=Block.AIR.ordinal())return false;
         if(actor.overlapsTile(tx,ty))return false;
         map[ty][tx]=(byte)block.ordinal();

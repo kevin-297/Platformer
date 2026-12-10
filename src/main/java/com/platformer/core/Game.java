@@ -2,9 +2,8 @@ package com.platformer.core;
 
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
-
+import com.platformer.core.entity.Entity;
 import com.platformer.core.entity.EntityType;
-import com.platformer.core.entity.Player;
 
 import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
@@ -22,11 +21,11 @@ public class Game {
 
     private final Thread thread;
     private final World world;
-    private final Player player;
+    private final Entity player;
 
     public Game(ClientController controller){
         this.world=World.fromSeed(123,700,500);
-        this.player=new Player(world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
+        this.player=new Entity(EntityType.HUMAN,world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
         this.thread=new Thread(this::loop);
 
         player.acquireBlock(Block.DIRT);

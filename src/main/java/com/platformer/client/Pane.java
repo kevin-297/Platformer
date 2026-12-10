@@ -8,6 +8,7 @@ import com.platformer.client.rendering.Texture;
 import com.platformer.core.Game;
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
+import com.platformer.core.entity.EntityType;
 import com.platformer.core.world.Reach;
 
 import javax.swing.JPanel;
@@ -133,7 +134,7 @@ public class Pane extends JPanel {
         int T= Renderer.TILE_SIZE;
         Point tile=selection.getSelectedTile();
 
-        if(Reach.canReach(snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
+        if(Reach.canReach(EntityType.HUMAN,snapshot.playerX(),snapshot.playerY(),tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 
     }
