@@ -3,6 +3,9 @@ package com.platformer.core;
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.ClientMessage;
 import com.platformer.core.connection.Snapshot;
+import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.Player;
+import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;
 
@@ -18,12 +21,20 @@ public class Game {
 
     private final Thread thread;
     private final World world;
+    private final Player player;
 
     public Game(ClientController controller){
-        this.world=new World(World.genMap(123,700,500),controller);
+        this.world=new World(World.genMap(123,700,500));
+        this.player=new Player(world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
         this.thread=new Thread(this::loop);
 
-        this.snapshot=new Snapshot(0,world.getPlayerX(),world.getPlayerY(),world.getPlayerInventory(),world.getSelectedSlot());
+        player.acquireBlock(Block.DIRT);
+        player.acquireBlock(Block.GRASS);
+        player.acquireBlock(Block.STONE);
+
+        world.spawn(player,controller);
+
+        this.snapshot=new Snapshot(0, player.getX(), player.getY(),player.getInventory(),player.getSelectedSlot());
     }
 
     public WorldView getWorldView(){
@@ -34,7 +45,7 @@ public class Game {
     }
 
     private Snapshot buildSnapshot(long tick){
-        return new Snapshot(tick, world.getPlayerX(),world.getPlayerY(),world.getPlayerInventory(),world.getSelectedSlot());
+        return new Snapshot(tick, player.getX(), player.getY(), player.getInventory(),player.getSelectedSlot());
     }
 
     private void loop(){

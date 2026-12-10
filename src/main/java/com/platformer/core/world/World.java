@@ -20,33 +20,25 @@ public class World implements WorldView {
     private final int TILE_WIDTH;
     private final int TILE_HEIGHT;
 
-    private final Player player;
     private final List<EntityControl> entities=new ArrayList<>();
 
-    public World(byte[][] map, ClientController controller){
+    public World(byte[][] map){
         this.map=map;
         this.TILE_HEIGHT=map.length;
         this.TILE_WIDTH=map[0].length;
-
-        player=new Player(spawnX(),spawnY(EntityType.HUMAN));
-        player.acquireBlock(Block.DIRT);
-        player.acquireBlock(Block.GRASS);
-        player.acquireBlock(Block.STONE);
-
-        spawn(player,controller);
     }
 
-    private void spawn(Entity entity, Controller controller){
+    public void spawn(Entity entity, Controller controller){
         entities.add(new EntityControl(entity,controller));
     }
 
-    private double spawnY(EntityType type) {
-        int x=(int)Math.floor(spawnX());
+    public double playerSpawnY(EntityType type) {
+        int x=(int)Math.floor(playerSpawnX());
         for(int ty=0;ty<TILE_HEIGHT;ty++)
             if(Block.fromID(map[ty][x]).solid)return ty-type.height;
         return 0;
     }
-    private double spawnX() {
+    public double playerSpawnX() {
         return TILE_WIDTH/2D;
     }
 
@@ -58,15 +50,6 @@ public class World implements WorldView {
     }
     public Block getBlockAt(int x,int y){
         return Block.fromID(map[y][x]);
-    }
-    public double getPlayerX() {
-        return player.getX();
-    }
-    public double getPlayerY(){
-        return player.getY();
-    }
-    public int getSelectedSlot(){
-        return player.getSelectedSlot();
     }
 
     private boolean inBounds(int tx,int ty){
@@ -135,9 +118,5 @@ public class World implements WorldView {
     public void update(double dt) {
         for(EntityControl pair:entities)
             pair.entity().update(dt,pair.controller().poll(),this);
-    }
-
-    public Block[] getPlayerInventory() {
-        return player.getInventory();
     }
 }
