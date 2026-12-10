@@ -23,6 +23,7 @@ public class Texture {
     }
     private void loadEntityTextures(){
         entities.put(EntityType.HUMAN,Color.black);
+        entities.put(EntityType.SLIME,Color.green);
     }
 
     public Color getBlockColor(Block block){

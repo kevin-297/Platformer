@@ -2,7 +2,8 @@ package com.platformer.core.entity;
 
 public enum EntityType{
 
-    HUMAN(0.6,1.6,9,new MovementStats(7,25,44,88,16,56),new InteractionStats(0.1,5));
+    HUMAN(0.6,1.6,9,new MovementStats(7,25,44,88,16,56),new InteractionStats(0.1,5)),
+    SLIME(1,1,0,new MovementStats(3,25,20,40,18,30),new InteractionStats(0.5,0));
 
     public final double width;
     public final double height;

@@ -26,7 +26,9 @@ public class HUD {
         Rectangle r =g.getClipBounds();
         Rectangle selected =new Rectangle((r.width-BLOCK_SIZE)/2,5,BLOCK_SIZE,BLOCK_SIZE);
 
-        Block block=snapshot.inventory()[snapshot.selected()];
+        Block[] inventory=snapshot.inventory();
+        int index=snapshot.selected();
+        Block block=(inventory.length>index)?inventory[index]:null;
         if(block!=null) {
             g.setColor(texture.getBlockColor(block));
             g.fillRect(selected.x, selected.y, selected.width, selected.height);
