@@ -1,10 +1,11 @@
 package com.platformer.core;
 
 import com.platformer.core.connection.ClientController;
-import com.platformer.core.connection.ClientMessage;
 import com.platformer.core.connection.Snapshot;
+
 import com.platformer.core.entity.EntityType;
 import com.platformer.core.entity.Player;
+
 import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;

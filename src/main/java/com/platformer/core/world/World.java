@@ -1,7 +1,10 @@
 package com.platformer.core.world;
 
-import com.platformer.core.connection.*;
-import com.platformer.core.entity.*;
+import com.platformer.core.entity.Controller;
+import com.platformer.core.entity.Entity;
+import com.platformer.core.entity.EntityControl;
+import com.platformer.core.entity.EntityType;
+
 import com.platformer.core.world.terrain.TerrainGen;
 
 import java.io.InputStream;
@@ -11,6 +14,8 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class World implements WorldView {
 
@@ -21,6 +26,7 @@ public class World implements WorldView {
     private final int TILE_HEIGHT;
 
     private final List<EntityControl> entities=new ArrayList<>();
+    private final Queue<WorldChange> worldChangeQueue =new ConcurrentLinkedQueue<>();
 
     public World(byte[][] map){
         this.map=map;
@@ -36,8 +42,12 @@ public class World implements WorldView {
     }
 
     public void spawn(Entity entity, Controller controller){
-        entities.add(new EntityControl(entity,controller));
+        worldChangeQueue.add(new WorldChange.Spawn(new EntityControl(entity,controller)));
     }
+    public void despawn(Entity entity){
+        worldChangeQueue.add(new WorldChange.Despawn(entity));
+    }
+
 
     public double playerSpawnY(EntityType type) {
         int x=(int)Math.floor(playerSpawnX());
@@ -123,6 +133,13 @@ public class World implements WorldView {
     }
 
     public void update(double dt) {
+        WorldChange change;
+        while ((change= worldChangeQueue.poll())!=null) {
+            switch (change){
+                case WorldChange.Spawn spawn->entities.add(spawn.entityControl());
+                case WorldChange.Despawn despawn->entities.removeIf((pair)->pair.entity()==despawn.entity());
+            }
+        }
         for(EntityControl pair:entities)
             pair.entity().update(dt,pair.controller().poll(),this);
     }
