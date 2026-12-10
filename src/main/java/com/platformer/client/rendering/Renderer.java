@@ -13,7 +13,6 @@ public class Renderer {
 
     public static final int TILE_SIZE=32;
 
-    private final Color PLAYER_COLOR=Color.black;
     private final Camera camera;
     private final Texture texture;
     private final WorldView view;
