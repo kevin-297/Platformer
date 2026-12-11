@@ -51,12 +51,7 @@ public class Game {
 
         this.snapshot=new Snapshot(0,
                 player.getId(),
-                List.of
-                        (
-                                new EntityState(player.getId(),player.getType(),player.getX(),player.getY()),
-                                new EntityState(slime1.getId(),slime1.getType(),slime1.getX(),slime1.getY()),
-                                new EntityState(slime2.getId(),slime2.getType(),slime2.getX(),slime2.getY())
-                        ),
+                List.of(player.getState(),slime1.getState(),slime2.getState()),
                 player.getInventory(),
                 player.getSelectedSlot()
         );
