@@ -181,6 +181,9 @@ public class Entity {
     public double getY() {
         return y;
     }
+    public boolean isOnGround(){
+        return onGround;
+    }
     public double getWidth() {
         return type.width;
     }

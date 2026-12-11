@@ -2,6 +2,7 @@ package com.platformer.core;
 
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
+import com.platformer.core.entity.BotController;
 import com.platformer.core.entity.Entity;
 import com.platformer.core.entity.EntityState;
 import com.platformer.core.entity.EntityType;
@@ -27,18 +28,35 @@ public class Game {
 
     public Game(ClientController controller){
         this.world=World.fromSeed(123,700,500);
-        this.player=new Entity(world.nextId(),EntityType.SLIME,world.playerSpawnX(),world.playerSpawnY(EntityType.SLIME));
+        this.player=new Entity(world.nextId(),EntityType.HUMAN,world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
         this.thread=new Thread(this::loop);
 
         player.acquireBlock(Block.DIRT);
         player.acquireBlock(Block.GRASS);
         player.acquireBlock(Block.STONE);
 
+        Entity slime1=new Entity(world.nextId(),EntityType.SLIME,world.playerSpawnX(),world.playerSpawnY(EntityType.SLIME));
+        Entity slime2=new Entity(world.nextId(),EntityType.SLIME,world.playerSpawnX(),world.playerSpawnY(EntityType.SLIME));
+
+
         world.spawn(player,controller);
+        world.spawn(
+                slime1,
+                new BotController(123,world,slime1)
+        );
+        world.spawn(
+                slime2,
+                new BotController(123,world,slime2)
+        );
 
         this.snapshot=new Snapshot(0,
                 player.getId(),
-                List.of(new EntityState(player.getId(),player.getType(),player.getX(),player.getY())),
+                List.of
+                        (
+                                new EntityState(player.getId(),player.getType(),player.getX(),player.getY()),
+                                new EntityState(slime1.getId(),slime1.getType(),slime1.getX(),slime1.getY()),
+                                new EntityState(slime2.getId(),slime2.getType(),slime2.getX(),slime2.getY())
+                        ),
                 player.getInventory(),
                 player.getSelectedSlot()
         );
