@@ -38,6 +38,9 @@ public class HUD {
         g.drawRect(selected.x, selected.y, selected.width, selected.height);
 
         var player=snapshot.self();
+
+        if(player==null)return;
+
         var playerX=player.x()+ player.type().width/2D;
         var playerY=view.getWorldHeight()-(player.y()+player.type().height);
 

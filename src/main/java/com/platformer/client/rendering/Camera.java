@@ -24,10 +24,11 @@ public class Camera {
     }
 
     public void update(Snapshot snapshot, WorldView view) {
+        var player=snapshot.self();
+
+        if(player==null)return;
 
         double T=Renderer.TILE_SIZE;
-
-        var player=snapshot.self();
         int px=(int)Math.round(player.x()*Renderer.TILE_SIZE);
         int py=(int)Math.round(player.y()*Renderer.TILE_SIZE);
         int pw=(int)Math.round(player.type().width*Renderer.TILE_SIZE);

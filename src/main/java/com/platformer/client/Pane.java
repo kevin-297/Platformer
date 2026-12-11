@@ -135,6 +135,9 @@ public class Pane extends JPanel {
         Point tile=selection.getSelectedTile();
 
         var player=snapshot.self();
+
+        if(player==null)return;
+
         if(Reach.canReach(player,tile.x,tile.y))
             g.drawRect(tile.x*T,tile.y*T,T,T);
 
