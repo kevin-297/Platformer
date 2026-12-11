@@ -50,7 +50,7 @@ public class World implements WorldView {
         worldChangeQueue.add(new WorldChange.Despawn(entity));
     }
 
-    public List<EntityState> getEntityStats(){
+    public List<EntityState> getEntityStates(){
         List<EntityState> entityStats=new ArrayList<>();
         for(EntityControl pair:entities) {
             Entity entity=pair.entity();

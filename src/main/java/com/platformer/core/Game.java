@@ -70,7 +70,7 @@ public class Game {
     }
 
     private Snapshot buildSnapshot(long tick){
-        return new Snapshot(tick, player.getId(),world.getEntityStats(), player.getInventory(),player.getSelectedSlot());
+        return new Snapshot(tick, player.getId(),world.getEntityStates(), player.getInventory(),player.getSelectedSlot());
     }
 
     private void loop(){
