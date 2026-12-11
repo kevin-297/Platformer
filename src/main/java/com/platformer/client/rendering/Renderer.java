@@ -8,6 +8,8 @@ import com.platformer.core.world.WorldView;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Renderer {
 
@@ -43,8 +45,9 @@ public class Renderer {
                 g.fillRect(j*TILE_SIZE,i*TILE_SIZE,TILE_SIZE,TILE_SIZE);
             }
         }
-
-        for(EntityState entity:snapshot.entities()){
+        List<EntityState> entities = new ArrayList<>(snapshot.entities().stream().filter(ES -> ES.id() != snapshot.selfID()).toList());
+        entities.addLast(snapshot.self());
+        for(EntityState entity:entities){
             var x=(int)Math.round(entity.x()*TILE_SIZE);
             var y=(int)Math.round(entity.y()*TILE_SIZE);
             var width=(int)Math.round(entity.type().width*TILE_SIZE);
