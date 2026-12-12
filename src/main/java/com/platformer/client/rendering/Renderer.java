@@ -46,7 +46,9 @@ public class Renderer {
             }
         }
         List<EntityState> entities = new ArrayList<>(snapshot.entities().stream().filter(ES -> ES.id() != snapshot.selfID()).toList());
-        entities.addLast(snapshot.self());
+        EntityState self=snapshot.self();
+        if(self!=null)
+            entities.addLast(self);
         for(EntityState entity:entities){
             var x=(int)Math.round(entity.x()*TILE_SIZE);
             var y=(int)Math.round(entity.y()*TILE_SIZE);
