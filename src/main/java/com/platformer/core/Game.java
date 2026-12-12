@@ -4,7 +4,6 @@ import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.entity.BotController;
 import com.platformer.core.entity.Entity;
-import com.platformer.core.entity.EntityState;
 import com.platformer.core.entity.EntityType;
 
 import com.platformer.core.world.Block;
@@ -28,16 +27,15 @@ public class Game {
 
     public Game(ClientController controller){
         this.world=World.fromSeed(123,700,500);
-        this.player=new Entity(world.nextId(),EntityType.HUMAN,world.playerSpawnX(),world.playerSpawnY(EntityType.HUMAN));
+        this.player=new Entity(world.nextId(),EntityType.HUMAN,world.getWorldWidthMiddle(),world.spawnY(EntityType.HUMAN,world.getWorldWidthMiddle()));
         this.thread=new Thread(this::loop);
 
         player.acquireBlock(Block.DIRT);
         player.acquireBlock(Block.GRASS);
         player.acquireBlock(Block.STONE);
 
-        Entity slime1=new Entity(world.nextId(),EntityType.SLIME,world.playerSpawnX(),world.playerSpawnY(EntityType.SLIME));
-        Entity slime2=new Entity(world.nextId(),EntityType.SLIME,world.playerSpawnX(),world.playerSpawnY(EntityType.SLIME));
-
+        Entity slime1=new Entity(world.nextId(),EntityType.SLIME,world.getWorldWidthMiddle()+3,world.spawnY(EntityType.SLIME,world.getWorldWidthMiddle()+3));
+        Entity slime2=new Entity(world.nextId(),EntityType.SLIME,world.getWorldWidthMiddle()-2,world.spawnY(EntityType.SLIME,world.getWorldWidthMiddle()-2));
 
         world.spawn(player,controller);
         world.spawn(

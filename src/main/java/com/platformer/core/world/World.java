@@ -59,13 +59,16 @@ public class World implements WorldView {
         return entityStats;
     }
 
-    public double playerSpawnY(EntityType type) {
-        int x=(int)Math.floor(playerSpawnX());
+    public double spawnY(EntityType type,double x) {
+        int left=(int)Math.floor(x);
+        int right=(int)Math.ceil(left+type.width+1);
         for(int ty=0;ty<TILE_HEIGHT;ty++)
-            if(Block.fromID(map[ty][x]).solid)return ty-type.height;
+            for(int tx=left;tx<=right;tx++)
+                if(Block.fromID(map[ty][tx]).solid)
+                    return ty-type.height;
         return 0;
     }
-    public double playerSpawnX() {
+    public double getWorldWidthMiddle() {
         return TILE_WIDTH/2D;
     }
 
