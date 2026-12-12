@@ -53,7 +53,7 @@ public class Pane extends JPanel {
         this.controller=controller;
 
         this.texture=new Texture(eRegistry);
-        this.renderer=new Renderer(eRegistry,camera,texture,game.getWorldView());
+        this.renderer=new Renderer(camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
         init();

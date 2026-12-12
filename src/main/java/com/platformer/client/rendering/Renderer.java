@@ -1,6 +1,5 @@
 package com.platformer.client.rendering;
 
-import com.platformer.core.entity.EntityRegistry;
 import com.platformer.core.entity.EntityState;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.world.Block;
@@ -14,13 +13,11 @@ public class Renderer {
 
     public static final int TILE_SIZE=32;
 
-    private final EntityRegistry eRegistry;
     private final Camera camera;
     private final Texture texture;
     private final WorldView view;
 
-    public Renderer(EntityRegistry eRegistry, Camera camera, Texture texture, WorldView view){
-        this.eRegistry=eRegistry;
+    public Renderer(Camera camera, Texture texture, WorldView view){
         this.camera=camera;
         this.texture=texture;
         this.view=view;
@@ -56,7 +53,7 @@ public class Renderer {
             var width=(int)Math.round(entity.type().width()*TILE_SIZE);
             var height=(int)Math.round(entity.type().height()*TILE_SIZE);
 
-            g.setColor(texture.getEntityColor(entity.type()));
+            g.setColor(texture.getEntityColor(entity.type().id()));
             g.fillRect(x,y,width,height);
         }
 

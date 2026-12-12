@@ -13,7 +13,7 @@ public class Texture {
     private final EntityRegistry eRegistry;
 
     private final EnumMap<Block, Color> blocks=new EnumMap<>(Block.class);
-    private final HashMap<EntityType,Color> entities=new HashMap<>();
+    private final HashMap<String,Color> entities=new HashMap<>();
 
     public Texture(EntityRegistry eRegistry){
         this.eRegistry=eRegistry;
@@ -28,15 +28,15 @@ public class Texture {
         blocks.put(Block.STONE,new Color(120,120,120));
     }
     private void loadEntityTextures(){
-        entities.put(eRegistry.get("vanilla:human"),Color.black);
-        entities.put(eRegistry.get("vanilla:slime"),Color.green);
+        entities.put("vanilla:human",Color.black);
+        entities.put("vanilla:slime",Color.green);
     }
 
     public Color getBlockColor(Block block){
         return blocks.get(block);
     }
-    public Color getEntityColor(EntityType type){
-        return entities.get(type);
+    public Color getEntityColor(String id){
+        return entities.get(id);
     }
 
 }
