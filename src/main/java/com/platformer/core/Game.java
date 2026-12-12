@@ -19,8 +19,6 @@ public class Game {
 
     private long tick;
 
-    private final EntityRegistry eRegistry=new EntityRegistry();
-
     private final Thread thread;
     private final World world;
     private final Entity player;
