@@ -18,21 +18,19 @@ public class BotController implements Controller{
     private final long period=120;
 
     private final WorldView view;
-    private final Entity mob;
     private final int seed;
 
-    public BotController(int seed,WorldView view,Entity mob){
-        this.seed=seed+mob.getId();
+    public BotController(int seed,WorldView view){
+        this.seed=seed;
         this.view=view;
-        this.mob=mob;
     }
 
-    @Override public ClientMessage poll() {
+    @Override public ClientMessage poll(Entity mob) {
         if(mob.isOnGround()) {
             tick++;
             if(tick>lastTick+period) {
                 lastTick=tick;
-                int choice = (int) Math.floor(DECISIONS * Noise.value1D(seed, tick));
+                int choice = (int) Math.floor(DECISIONS * Noise.value1D(seed+mob.getId(), tick));
                 moveX = (choice%2==0)?-1:1;
                 moveY = -1;
             }

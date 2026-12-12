@@ -27,32 +27,18 @@ public class Game {
 
     public Game(ClientController controller){
         this.world=World.fromSeed(123,700,500);
-        this.player=new Entity(world.nextId(),EntityType.HUMAN,world.getWorldWidthMiddle(),world.spawnY(EntityType.HUMAN,world.getWorldWidthMiddle()));
-        this.thread=new Thread(this::loop);
-
+        this.player=world.spawn(EntityType.HUMAN,controller,world.getWorldWidthMiddle());
         player.acquireBlock(Block.DIRT);
         player.acquireBlock(Block.GRASS);
         player.acquireBlock(Block.STONE);
 
-        Entity slime1=new Entity(world.nextId(),EntityType.SLIME,world.getWorldWidthMiddle()+3,world.spawnY(EntityType.SLIME,world.getWorldWidthMiddle()+3));
-        Entity slime2=new Entity(world.nextId(),EntityType.SLIME,world.getWorldWidthMiddle()-2,world.spawnY(EntityType.SLIME,world.getWorldWidthMiddle()-2));
+        world.spawn(EntityType.SLIME,new BotController(123,world),world.getWorldWidthMiddle()+2);
+        world.spawn(EntityType.SLIME,new BotController(123,world),world.getWorldWidthMiddle()-4);
 
-        world.spawn(player,controller);
-        world.spawn(
-                slime1,
-                new BotController(123,world,slime1)
-        );
-        world.spawn(
-                slime2,
-                new BotController(123,world,slime2)
-        );
+        world.update(0);
 
-        this.snapshot=new Snapshot(0,
-                player.getId(),
-                List.of(player.getState(),slime1.getState(),slime2.getState()),
-                player.getInventory(),
-                player.getSelectedSlot()
-        );
+        this.thread=new Thread(this::loop);
+        this.snapshot=buildSnapshot(0);
     }
 
     public WorldView getWorldView(){

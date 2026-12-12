@@ -43,8 +43,10 @@ public class World implements WorldView {
         return idCounter.incrementAndGet();
     }
 
-    public void spawn(Entity entity, Controller controller){
+    public Entity spawn(EntityType type, Controller controller,double x){
+        Entity entity=new Entity(nextId(),type,x,spawnY(type,x));
         worldChangeQueue.add(new WorldChange.Spawn(new EntityControl(entity,controller)));
+        return entity;
     }
     public void despawn(Entity entity){
         worldChangeQueue.add(new WorldChange.Despawn(entity));
@@ -155,6 +157,6 @@ public class World implements WorldView {
             }
         }
         for(EntityControl pair:entities)
-            pair.entity().update(dt,pair.controller().poll(),this);
+            pair.entity().update(dt,pair.controller().poll(pair.entity()),this);
     }
 }

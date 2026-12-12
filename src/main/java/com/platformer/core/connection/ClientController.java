@@ -1,6 +1,7 @@
 package com.platformer.core.connection;
 
 import com.platformer.core.entity.Controller;
+import com.platformer.core.entity.Entity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ public class ClientController implements Controller {
         this.intent = new StampedIntent(message.intent(),System.nanoTime());
     }
 
-    public ClientMessage poll(){
+    public ClientMessage poll(Entity entity){
         StampedIntent s = this.intent;
 
         List<Command> out=new ArrayList<>();

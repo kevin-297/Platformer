@@ -4,6 +4,6 @@ import com.platformer.core.connection.ClientMessage;
 
 public interface Controller {
 
-    ClientMessage poll();
+    ClientMessage poll(Entity entity);
 
 }
