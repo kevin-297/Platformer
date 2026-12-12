@@ -16,7 +16,10 @@ public class EntityRegistry {
             throw new IllegalStateException("Duplicate entity type: "+type.id()+" is already registered");
     }
     public EntityType get(String id){
-        return registry.get(id);
+        EntityType type=registry.get(id);
+        if(type==null)
+            throw new IllegalArgumentException("Invalid id: "+id+" is not registered");
+        return type;
     }
 
 }
