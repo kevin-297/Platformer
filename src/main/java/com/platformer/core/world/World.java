@@ -63,7 +63,7 @@ public class World implements WorldView {
 
     public double spawnY(EntityType type,double x) {
         int left=(int)Math.floor(x);
-        int right=(int)Math.ceil(left+type.width+1);
+        int right=(int)Math.floor(x+type.width-0.0001);
         for(int ty=0;ty<TILE_HEIGHT;ty++)
             for(int tx=left;tx<=right;tx++)
                 if(Block.fromID(map[ty][tx]).solid)
