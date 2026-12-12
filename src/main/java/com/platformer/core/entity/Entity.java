@@ -12,7 +12,7 @@ import java.util.List;
 
 public class Entity {
 
-    private static final double EPS = 0.0001;
+
 
     private double moveX,moveY;
 
@@ -92,9 +92,9 @@ public class Entity {
         y += vy * dt;
 
         int topTile = (int) Math.floor(y);
-        int downTile = (int) Math.floor(y + type.height() - EPS);
+        int downTile = (int) Math.floor(y + type.height() - World.EPS);
         int leftTile = (int) Math.floor(x);
-        int rightTile = (int) Math.floor(x + type.width() - EPS);
+        int rightTile = (int) Math.floor(x + type.width() - World.EPS);
 
         if (vy != 0) {
             for (int tx = leftTile; tx <= rightTile; tx++) {
@@ -135,9 +135,9 @@ public class Entity {
         x += vx * dt;
 
         topTile = (int) Math.floor(y);
-        downTile = (int) Math.floor(y + type.height() - EPS);
+        downTile = (int) Math.floor(y + type.height() - World.EPS);
         leftTile = (int) Math.floor(x);
-        rightTile = (int) Math.floor(x + type.width() - EPS);
+        rightTile = (int) Math.floor(x + type.width() - World.EPS);
 
         if (vx != 0) {
             for (int ty = topTile; ty <= downTile; ty++) {
