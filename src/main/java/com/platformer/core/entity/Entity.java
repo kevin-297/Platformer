@@ -184,10 +184,10 @@ public class Entity {
     public boolean isOnGround(){
         return onGround;
     }
-    public double getwidth() {
+    public double getWidth() {
         return type.width();
     }
-    public double getheight() {
+    public double getHeight() {
         return type.height();
     }
 
@@ -196,8 +196,8 @@ public class Entity {
         double y0 = getY();
         return (tx + 1 > x0 &&
                 ty + 1 > y0 &&
-                tx < x0 + getwidth() &&
-                ty < y0 + getheight());
+                tx < x0 + getWidth() &&
+                ty < y0 + getHeight());
 
     }
 
