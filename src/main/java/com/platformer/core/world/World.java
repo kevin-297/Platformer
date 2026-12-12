@@ -43,7 +43,7 @@ public class World implements WorldView {
         return idCounter.incrementAndGet();
     }
 
-    public Entity spawn(EntityType type, Controller controller,double x){
+    public Entity spawn(EntityType type, Controller controller, double x){
         Entity entity=new Entity(nextId(),type,x,spawnY(type,x));
         worldChangeQueue.add(new WorldChange.Spawn(new EntityControl(entity,controller)));
         return entity;
@@ -61,13 +61,13 @@ public class World implements WorldView {
         return entityStats;
     }
 
-    public double spawnY(EntityType type,double x) {
+    public double spawnY(EntityType type, double x) {
         int left=(int)Math.floor(x);
-        int right=(int)Math.floor(x+type.width-0.0001);
+        int right=(int)Math.floor(x+type.width()-0.0001);
         for(int ty=0;ty<TILE_HEIGHT;ty++)
             for(int tx=left;tx<=right;tx++)
                 if(Block.fromID(map[ty][tx]).solid)
-                    return ty-type.height;
+                    return ty-type.height();
         return 0;
     }
     public double getWorldWidthMiddle() {

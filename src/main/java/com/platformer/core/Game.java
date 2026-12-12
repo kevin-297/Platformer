@@ -4,13 +4,11 @@ import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
 import com.platformer.core.entity.BotController;
 import com.platformer.core.entity.Entity;
-import com.platformer.core.entity.EntityType;
-
+import com.platformer.core.entity.EntityRegistry;
 import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
 import com.platformer.core.world.WorldView;
 
-import java.util.List;
 import java.util.concurrent.locks.LockSupport;
 
 public class Game {
@@ -21,19 +19,21 @@ public class Game {
 
     private long tick;
 
+    private final EntityRegistry eRegistry=new EntityRegistry();
+
     private final Thread thread;
     private final World world;
     private final Entity player;
 
-    public Game(ClientController controller){
+    public Game(ClientController controller,EntityRegistry eRegistry){
         this.world=World.fromSeed(123,700,500);
-        this.player=world.spawn(EntityType.HUMAN,controller,world.getWorldWidthMiddle());
+        this.player=world.spawn(eRegistry.get("vanilla:human"),controller,world.getWorldWidthMiddle());
         player.acquireBlock(Block.DIRT);
         player.acquireBlock(Block.GRASS);
         player.acquireBlock(Block.STONE);
 
-        world.spawn(EntityType.SLIME,new BotController(123,world),world.getWorldWidthMiddle()+2);
-        world.spawn(EntityType.SLIME,new BotController(123,world),world.getWorldWidthMiddle()-4);
+        world.spawn(eRegistry.get("vanilla:slime"),new BotController(123,world),world.getWorldWidthMiddle()+2);
+        world.spawn(eRegistry.get("vanilla:slime"),new BotController(123,world),world.getWorldWidthMiddle()-4);
 
         world.update(0);
 

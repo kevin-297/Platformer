@@ -26,10 +26,10 @@ public class Entity {
     private final Inventory inventory;
     private final EntityType type;
 
-    public Entity(int id,EntityType type,double x,double y){
+    public Entity(int id, EntityType type, double x, double y){
         this.type=type;
         this.id =id;
-        this.inventory=new Inventory(type.storage);
+        this.inventory=new Inventory(type.storage());
         this.x=x;
         this.y=y;
     }
@@ -84,24 +84,24 @@ public class Entity {
         vy += tileAY * dt;
 
         if (moveY<0 && onGround)
-            vy = -type.movement.jumpSpeed();
+            vy = -type.movement().jumpSpeed();
 
-        vy = Math.min(vy, type.movement.maxFallSpeed());
+        vy = Math.min(vy, type.movement().maxFallSpeed());
 
         onGround = false;
         y += vy * dt;
 
         int topTile = (int) Math.floor(y);
-        int downTile = (int) Math.floor(y + type.height - EPS);
+        int downTile = (int) Math.floor(y + type.height() - EPS);
         int leftTile = (int) Math.floor(x);
-        int rightTile = (int) Math.floor(x + type.width - EPS);
+        int rightTile = (int) Math.floor(x + type.width() - EPS);
 
         if (vy != 0) {
             for (int tx = leftTile; tx <= rightTile; tx++) {
                 int ty = (vy > 0) ? downTile : topTile;
                 if (view.isSolid(tx, ty)) {
                     if (vy > 0) {
-                        y = ty - type.height;
+                        y = ty - type.height();
                         onGround = true;
                     } else
                         y = ty + 1;
@@ -117,34 +117,34 @@ public class Entity {
 
         if (dir != 0) {
             if (vx != 0 && dir != Math.signum(vx))
-                tileAX = dir * type.movement.turnAcceleration();
+                tileAX = dir * type.movement().turnAcceleration();
             else
-                tileAX = dir * type.movement.hAcceleration();
+                tileAX = dir * type.movement().hAcceleration();
             vx += tileAX * dt;
         } else {
-            double drop = type.movement.friction() * dt;
+            double drop = type.movement().friction() * dt;
             if (Math.abs(vx) <= drop)
                 vx = 0;
             else
                 vx -= Math.signum(vx) * drop;
         }
 
-        if (Math.abs(vx) > type.movement.maxHSpeed())
-            vx = Math.signum(vx) * type.movement.maxHSpeed();
+        if (Math.abs(vx) > type.movement().maxHSpeed())
+            vx = Math.signum(vx) * type.movement().maxHSpeed();
 
         x += vx * dt;
 
         topTile = (int) Math.floor(y);
-        downTile = (int) Math.floor(y + type.height - EPS);
+        downTile = (int) Math.floor(y + type.height() - EPS);
         leftTile = (int) Math.floor(x);
-        rightTile = (int) Math.floor(x + type.width - EPS);
+        rightTile = (int) Math.floor(x + type.width() - EPS);
 
         if (vx != 0) {
             for (int ty = topTile; ty <= downTile; ty++) {
                 int tx = (vx > 0) ? rightTile : leftTile;
                 if (view.isSolid(tx, ty)) {
                     if (vx > 0)
-                        x = tx - type.width;
+                        x = tx - type.width();
                     else
                         x = tx + 1;
                     vx = 0;
@@ -184,11 +184,11 @@ public class Entity {
     public boolean isOnGround(){
         return onGround;
     }
-    public double getWidth() {
-        return type.width;
+    public double getwidth() {
+        return type.width();
     }
-    public double getHeight() {
-        return type.height;
+    public double getheight() {
+        return type.height();
     }
 
     public boolean overlapsTile(int tx, int ty) {
@@ -196,8 +196,8 @@ public class Entity {
         double y0 = getY();
         return (tx + 1 > x0 &&
                 ty + 1 > y0 &&
-                tx < x0 + getWidth() &&
-                ty < y0 + getHeight());
+                tx < x0 + getwidth() &&
+                ty < y0 + getheight());
 
     }
 
@@ -205,7 +205,7 @@ public class Entity {
         return cooldown <= 0;
     }
     public void resetCoolDown() {
-        cooldown = type.interaction.actionDelay();
+        cooldown = type.interaction().actionDelay();
     }
 
     public Block[] getInventory() {

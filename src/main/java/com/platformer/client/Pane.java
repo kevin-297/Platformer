@@ -8,7 +8,7 @@ import com.platformer.client.rendering.Texture;
 import com.platformer.core.Game;
 import com.platformer.core.connection.ClientController;
 import com.platformer.core.connection.Snapshot;
-import com.platformer.core.entity.EntityType;
+import com.platformer.core.entity.EntityRegistry;
 import com.platformer.core.world.Reach;
 
 import javax.swing.JPanel;
@@ -30,12 +30,12 @@ public class Pane extends JPanel {
 
     private volatile Snapshot snapshot;
 
-    private final Texture texture=new Texture();
     private final Camera camera=new Camera(700,500);
 
     private final Game game;
     private final ClientController controller;
-    private final com.platformer.client.rendering.Renderer renderer;
+    private final Texture texture;
+    private final Renderer renderer;
     private final HUD hud;
 
     private final KeyInput keyboard =new KeyInput();
@@ -48,11 +48,12 @@ public class Pane extends JPanel {
     private final Bindings bindings=new Bindings();
     private final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
-    public Pane(Game game,ClientController controller){
+    public Pane(Game game, ClientController controller, EntityRegistry eRegistry){
         this.game=game;
         this.controller=controller;
-        
-        this.renderer=new com.platformer.client.rendering.Renderer(camera,texture,game.getWorldView());
+
+        this.texture=new Texture(eRegistry);
+        this.renderer=new Renderer(eRegistry,camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
         init();

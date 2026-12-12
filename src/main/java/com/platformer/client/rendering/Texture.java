@@ -1,17 +1,23 @@
 package com.platformer.client.rendering;
 
+import com.platformer.core.entity.EntityRegistry;
 import com.platformer.core.entity.EntityType;
 import com.platformer.core.world.Block;
 
 import java.awt.*;
 import java.util.EnumMap;
+import java.util.HashMap;
 
 public class Texture {
 
-    private final EnumMap<Block, Color> blocks=new EnumMap<>(Block.class);
-    private final EnumMap<EntityType,Color> entities=new EnumMap<>(EntityType.class);
+    private final EntityRegistry eRegistry;
 
-    public Texture(){
+    private final EnumMap<Block, Color> blocks=new EnumMap<>(Block.class);
+    private final HashMap<EntityType,Color> entities=new HashMap<>();
+
+    public Texture(EntityRegistry eRegistry){
+        this.eRegistry=eRegistry;
+
         loadBlockTextures();
         loadEntityTextures();
     }
@@ -22,8 +28,8 @@ public class Texture {
         blocks.put(Block.STONE,new Color(120,120,120));
     }
     private void loadEntityTextures(){
-        entities.put(EntityType.HUMAN,Color.black);
-        entities.put(EntityType.SLIME,Color.green);
+        entities.put(eRegistry.get("vanilla:human"),Color.black);
+        entities.put(eRegistry.get("vanilla:slime"),Color.green);
     }
 
     public Color getBlockColor(Block block){
