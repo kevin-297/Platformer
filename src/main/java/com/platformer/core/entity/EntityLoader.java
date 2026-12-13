@@ -28,7 +28,7 @@ public class EntityLoader {
             try {
                 loadEntity(file);
             }catch (RuntimeException e){
-                throw new IllegalStateException("Failed to load "+file+": "+e);
+                throw new IllegalStateException("Failed to load "+file+": "+e.getMessage(),e);
             }
         }
     }
