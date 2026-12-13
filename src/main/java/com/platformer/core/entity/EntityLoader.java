@@ -19,37 +19,44 @@ public class EntityLoader {
     }
 
     public void loadVanilla(){
-        String path="index.json";
-        JsonObject index=readJson(path);
-        JsonArray entities=getIfNotNull(index,"entities",path).getAsJsonArray();
+        String file="index.json";
+        JsonObject index=readJson(file);
+        JsonArray entities=getIfNotNull(index,"entities",file).getAsJsonArray();
 
         for(JsonElement element:entities){
-            path=element.getAsString()+".json";
-            JsonObject entity=readJson(path);
-            JsonObject movement=getIfNotNull(entity,"movement",path).getAsJsonObject();
-            JsonObject interaction=getIfNotNull(entity,"interaction",path).getAsJsonObject();
-            EntityType eType=new EntityType(
-                    getIfNotNull(entity,"id",path).getAsString(),
-                    getIfNotNull(entity,"width",path).getAsDouble(),
-                    getIfNotNull(entity,"height",path).getAsDouble(),
-                    getIfNotNull(entity,"storage",path).getAsInt(),
-                    new MovementStats(
-                            getIfNotNull(movement,"maxHSpeed",path).getAsDouble(),
-                            getIfNotNull(movement,"maxFallSpeed",path).getAsDouble(),
-                            getIfNotNull(movement,"hAcceleration",path).getAsDouble(),
-                            getIfNotNull(movement,"turnAcceleration",path).getAsDouble(),
-                            getIfNotNull(movement,"jumpSpeed",path).getAsDouble(),
-                            getIfNotNull(movement,"friction",path).getAsDouble()
-                    ),
-                    new InteractionStats(
-                            getIfNotNull(interaction,"actionDelay",path).getAsDouble(),
-                            getIfNotNull(interaction,"reach",path).getAsDouble()
-                    )
-            );
-            registry.register(eType);
+            file=element.getAsString()+".json";
+            try {
+                loadEntity(file);
+            }catch (RuntimeException e){
+                throw new IllegalStateException("Failed to load "+file+": "+e);
+            }
         }
     }
 
+    private void loadEntity(String file){
+        JsonObject entity=readJson(file);
+        JsonObject movement=getIfNotNull(entity,"movement",file).getAsJsonObject();
+        JsonObject interaction=getIfNotNull(entity,"interaction",file).getAsJsonObject();
+        EntityType eType=new EntityType(
+                getIfNotNull(entity,"id",file).getAsString(),
+                getIfNotNull(entity,"width",file).getAsDouble(),
+                getIfNotNull(entity,"height",file).getAsDouble(),
+                getIfNotNull(entity,"storage",file).getAsInt(),
+                new MovementStats(
+                        getIfNotNull(movement,"maxHSpeed",file).getAsDouble(),
+                        getIfNotNull(movement,"maxFallSpeed",file).getAsDouble(),
+                        getIfNotNull(movement,"hAcceleration",file).getAsDouble(),
+                        getIfNotNull(movement,"turnAcceleration",file).getAsDouble(),
+                        getIfNotNull(movement,"jumpSpeed",file).getAsDouble(),
+                        getIfNotNull(movement,"friction",file).getAsDouble()
+                ),
+                new InteractionStats(
+                        getIfNotNull(interaction,"actionDelay",file).getAsDouble(),
+                        getIfNotNull(interaction,"reach",file).getAsDouble()
+                )
+        );
+        registry.register(eType);
+    }
     private JsonElement getIfNotNull(JsonObject source,String key,String pathMessage){
         JsonElement element=source.get(key);
         if(element==null || element.isJsonNull())
