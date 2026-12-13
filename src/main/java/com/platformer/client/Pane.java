@@ -48,7 +48,7 @@ public class Pane extends JPanel {
     private final Bindings bindings=new Bindings();
     private final InputMapper mapper=new InputMapper(List.of(mouse,keyboard),bindings);
 
-    public Pane(Game game, ClientController controller, EntityRegistry eRegistry){
+    public Pane(Game game, ClientController controller){
         this.game=game;
         this.controller=controller;
         this.renderer=new Renderer(camera,texture,game.getWorldView());

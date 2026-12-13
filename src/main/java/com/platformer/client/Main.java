@@ -13,7 +13,7 @@ public class Main extends JFrame {
     private final EntityRegistry eRegistry=loadTypes();
     private final ClientController controller=new ClientController();
     private final Game game=new Game(controller,eRegistry);
-    private final Pane pane=new Pane(game,controller,eRegistry);
+    private final Pane pane=new Pane(game,controller);
 
     public Main(){
         game.start();
