@@ -28,10 +28,10 @@ public class Texture {
     }
 
     public Color getBlockColor(Block block){
-        return blocks.get(block);
+        return blocks.getOrDefault(block,Color.magenta);
     }
     public Color getEntityColor(String id){
-        return entities.get(id);
+        return entities.getOrDefault(id,Color.magenta);
     }
 
 }
