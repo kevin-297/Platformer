@@ -69,7 +69,7 @@ public class EntityLoader {
             if (json == null)
                 throw new IllegalStateException(path + ": file is empty");
 
-            int version= json.get("format_version").getAsInt();
+            int version= getIfNotNull(json,"format_version",path).getAsInt();
             if(version!=1)throw new IllegalStateException("Version mismatch: "+version+" is not compatible with v1");
 
             return json;
