@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "id": "vanilla:slime",
+  "width": 0.8,
+  "height": 0.8,
+  "storage": 0,
+  "movement": {
+    "maxHSpeed": 3,
+    "maxFallSpeed": 25,
+    "hAcceleration": 20,
+    "turnAcceleration": 40,
+    "jumpSpeed": 18,
+    "friction": 30
+  },
+  "interaction": {
+    "actionDelay": 0.5,
+    "reach": 0
+  }
+}
