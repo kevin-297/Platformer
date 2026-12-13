@@ -9,15 +9,10 @@ import java.util.EnumMap;
 import java.util.HashMap;
 
 public class Texture {
-
-    private final EntityRegistry eRegistry;
-
     private final EnumMap<Block, Color> blocks=new EnumMap<>(Block.class);
     private final HashMap<String,Color> entities=new HashMap<>();
 
-    public Texture(EntityRegistry eRegistry){
-        this.eRegistry=eRegistry;
-
+    public Texture(){
         loadBlockTextures();
         loadEntityTextures();
     }

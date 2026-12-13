@@ -30,11 +30,11 @@ public class Pane extends JPanel {
 
     private volatile Snapshot snapshot;
 
+    private final Texture texture=new Texture();
     private final Camera camera=new Camera(700,500);
 
     private final Game game;
     private final ClientController controller;
-    private final Texture texture;
     private final Renderer renderer;
     private final HUD hud;
 
@@ -51,8 +51,6 @@ public class Pane extends JPanel {
     public Pane(Game game, ClientController controller, EntityRegistry eRegistry){
         this.game=game;
         this.controller=controller;
-
-        this.texture=new Texture(eRegistry);
         this.renderer=new Renderer(camera,texture,game.getWorldView());
         this.hud=new HUD(game.getWorldView(),texture);
 
