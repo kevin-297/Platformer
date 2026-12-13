@@ -45,7 +45,7 @@ public class EntityLoader {
                     ),
                     new InteractionStats(
                             interaction.get("actionDelay").getAsDouble(),
-                            interaction.get("reach").getAsInt()
+                            interaction.get("reach").getAsDouble()
                     )
             );
             registry.register(eType);
