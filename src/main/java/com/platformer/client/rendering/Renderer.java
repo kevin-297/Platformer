@@ -38,7 +38,7 @@ public class Renderer {
         for(int i=firstRow;i<=lastRow;i++){
             for(int j=firstCol;j<=lastCol;j++){
                 Block block=view.getBlockAt(j,i);
-                if(texture.getBlockColor(block)==null)continue;
+                if(!block.solid)continue;
                 g.setColor(texture.getBlockColor(block));
                 g.fillRect(j*TILE_SIZE,i*TILE_SIZE,TILE_SIZE,TILE_SIZE);
             }
