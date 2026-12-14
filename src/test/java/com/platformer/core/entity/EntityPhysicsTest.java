@@ -65,6 +65,33 @@ class EntityPhysicsTest {
         assertEquals(2,player.getX(),1e-9);
     }
 
+    @Test
+    void ceilBlocksVerticalMovement(){
+        byte[][] map=new byte[10][10];
+        Arrays.fill(map[5], (byte) Block.STONE.ordinal());
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,5,1);
+        run(world,player,3);
+        Arrays.fill(map[2],(byte) Block.STONE.ordinal());
+        int seconds=2;
+        Intent jump=new Intent(
+                0,
+                -1,
+                false,
+                false,
+                0,
+                0
+        );
+        double minY=player.getY();
+        ClientMessage message = new ClientMessage(jump,List.of());
+        for (int i = 0; i <seconds*60; i++) {
+            player.update(step, message, world);
+            minY= Math.min(player.getY(), minY);
+        }
+        assertEquals(3,minY,1e-9);
+    }
+
+
     private void run(World world,Entity entity,double seconds){
         runWithMessage(world,entity,Intent.empty(),List.of(),seconds);
     }
