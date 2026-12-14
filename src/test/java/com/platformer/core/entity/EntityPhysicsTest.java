@@ -1,6 +1,7 @@
 package com.platformer.core.entity;
 
 import com.platformer.core.connection.ClientMessage;
+import com.platformer.core.connection.Command;
 import com.platformer.core.connection.Intent;
 import com.platformer.core.world.Block;
 import com.platformer.core.world.World;
@@ -25,18 +26,52 @@ class EntityPhysicsTest {
         byte[][] map = new byte[10][10];
         Arrays.fill(map[5], (byte) Block.DIRT.ordinal());
         World world = new World(map);
-        Entity entity = new Entity(1, TYPE, 2, 1);
+        Entity player = new Entity(1, TYPE, 2, 1);
 
-        run(world,entity,2);
+        run(world, player,2);
 
-        assertEquals(5 - 1.6, entity.getY(), 1e-9);
-        assertTrue(entity.isOnGround());
+        assertEquals(5 - 1.6, player.getY(), 1e-9);
+        assertTrue(player.isOnGround());
+    }
+    @Test
+    void wallBlocksHorizontalMovement(){
+        byte[][] map=new byte[10][10];
+        for(int x:List.of(1,9))
+            for (int y = 0; y < 10; y++)
+                map[y][x] = (byte) Block.STONE.ordinal();
+        Arrays.fill(map[5], (byte) Block.STONE.ordinal());
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,5,1);
+        run(world,player,3);
+        Intent right=new Intent(
+                1,
+                0,
+                false,
+                false,
+                0,
+                0
+        );
+        runWithMessage(world,player,right,List.of(),3);
+        assertEquals(9-0.6,player.getX(),1e-9);
+        Intent left=new Intent(
+                -1,
+                0,
+                false,
+                false,
+                0,
+                0
+        );
+        runWithMessage(world,player,left,List.of(),3);
+        assertEquals(2,player.getX(),1e-9);
     }
 
     private void run(World world,Entity entity,double seconds){
-        ClientMessage idle = new ClientMessage(Intent.empty(), List.of());
+        runWithMessage(world,entity,Intent.empty(),List.of(),seconds);
+    }
+    private void runWithMessage(World world, Entity entity, Intent intent, List<Command> commands, double seconds){
+        ClientMessage message = new ClientMessage(intent,commands);
         int ticks=(int)Math.round(seconds*60);
         for (int i = 0; i <ticks; i++)
-            entity.update(step, idle, world);
+            entity.update(step, message, world);
     }
 }
