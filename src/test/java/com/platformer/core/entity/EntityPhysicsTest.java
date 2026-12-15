@@ -30,7 +30,7 @@ class EntityPhysicsTest {
 
         run(world, player,2);
 
-        assertEquals(5 - 1.6, player.getY(), 1e-9);
+        assertEquals(5 - player.getHeight(), player.getY(), 1e-9);
         assertTrue(player.isOnGround());
     }
     @Test
@@ -52,7 +52,7 @@ class EntityPhysicsTest {
                 0
         );
         runWithMessage(world,player,right,List.of(),3);
-        assertEquals(9-0.6,player.getX(),1e-9);
+        assertEquals(9-player.getWidth(),player.getX(),1e-9);
         Intent left=new Intent(
                 -1,
                 0,
@@ -90,7 +90,94 @@ class EntityPhysicsTest {
         }
         assertEquals(3,minY,1e-9);
     }
+    @Test
+    void midAirJump(){
+        byte[][] map=new byte[10][1];
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,0,0);
+        Intent jump=new Intent(
+                0,
+                -1,
+                false,
+                false,
+                0,
+                0
+        );
+        double lastY=player.getY();
+        ClientMessage message = new ClientMessage(jump,List.of());
+        while(!player.isOnGround()){
+            player.update(step, message, world);
+            assertTrue(player.getY()>lastY);
+            lastY=player.getY();
+        }
+    }
+    @Test
+    void walkOffLedgeFall(){
+        byte[][] map=new byte[10][10];
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,0,0);
+        map[2][0]=(byte) Block.STONE.ordinal();
 
+        ClientMessage empty = new ClientMessage(Intent.empty(),List.of());
+        Intent right=new Intent(
+                1,
+                0,
+                false,
+                false,
+                0,
+                0
+        );
+        ClientMessage goRight = new ClientMessage(right,List.of());
+
+        while(!player.isOnGround()) //Waiting until the player steps on the stone
+            player.update(step, empty, world);
+        while(player.isOnGround())  //Waiting until the player passes  the edge
+            player.update(step, goRight, world);
+
+        double lastY=player.getY();
+        while(!player.isOnGround()){ //Testing if it falls
+            player.update(step, empty, world);
+            assertTrue(player.getY()>lastY);
+            lastY=player.getY();
+        }
+    }
+    @Test
+    void longFallWontTunnel(){
+        byte[][] map=new byte[100][1];
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,0,0);
+        map[90][0]=(byte) Block.STONE.ordinal();
+
+        ClientMessage empty = new ClientMessage(Intent.empty(),List.of());
+        while(!player.isOnGround()) //Waiting until the player stops falling
+            player.update(step, empty, world);
+        assertEquals(90-player.getHeight(),player.getY(),1e-9);
+    }
+    @Test
+    void releaseBringsPlayerToStop(){
+        byte[][] map=new byte[3][100];
+        World world=new World(map);
+        Entity player=new Entity(1,TYPE,0,0);
+        Arrays.fill(map[2],(byte) Block.STONE.ordinal());
+
+        ClientMessage empty = new ClientMessage(Intent.empty(),List.of());
+        while(!player.isOnGround()) //Waiting until the player lands on the stone floor
+            player.update(step, empty, world);
+
+        Intent right=new Intent(
+                1,
+                0,
+                false,
+                false,
+                0,
+                0
+        );
+        runWithMessage(world,player,right,List.of(),1);//go right
+        run(world,player,1);//release
+        double lastX=player.getX();
+        run(world,player,step);
+        assertEquals(player.getX(),lastX,1e-9);
+    }
 
     private void run(World world,Entity entity,double seconds){
         runWithMessage(world,entity,Intent.empty(),List.of(),seconds);
